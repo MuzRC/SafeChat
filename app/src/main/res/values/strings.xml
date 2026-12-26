@@ -13,5 +13,49 @@
     <string name="msg_network_error">Alamak, internet tengah berehat sekejap. Cuba tanya lagi nanti ya!</string>
     <string name="msg_blocked_pii">Eh, jangan kongsi maklumat peribadi macam nombor telefon, alamat, atau nama sekolah di sini ya. Jom kita tanya pasal sains atau cerita haiwan!</string>
     <string name="msg_blocked_safety">Maaf, topik ini tidak sesuai untuk kita bincangkan. Jom kita tanya pasal sains atau cerita haiwan!</string>
-    <string name="msg_parent_placeholder">Panel Ibu Bapa akan diaktifkan pada Fasa 2.</string>
+
+    <string name="btn_cancel">Batal</string>
+    <string name="btn_ok">OK</string>
+    <string name="btn_back">Kembali</string>
+
+    <string name="pin_title_setup">Cipta PIN Ibu Bapa</string>
+    <string name="pin_subtitle_setup">Masukkan 4 hingga 6 digit PIN untuk kunci Panel Ibu Bapa.</string>
+    <string name="pin_title_enter">Masukkan PIN Ibu Bapa</string>
+    <string name="pin_subtitle_enter">Akses dikhaskan untuk ibu bapa sahaja.</string>
+    <string name="pin_hint">PIN (4-6 digit)</string>
+    <string name="pin_hint_confirm">Ulang PIN</string>
+    <string name="pin_err_format">PIN mesti 4 hingga 6 digit nombor.</string>
+    <string name="pin_err_mismatch">PIN pengesahan tidak sepadan.</string>
+    <string name="pin_err_wrong">PIN salah. Cuba lagi.</string>
+    <string name="pin_err_locked">Terlalu banyak percubaan. Sila tunggu %1$d saat.</string>
+    <string name="pin_changed_toast">PIN Ibu Bapa berjaya dikemas kini.</string>
+
+    <string name="parent_title">Panel Ibu Bapa</string>
+    <string name="parent_api_title">API Key Gemini (BYOK)</string>
+    <string name="parent_api_hint">Tampal API Key di sini (AIza...)</string>
+    <string name="parent_api_status_set">Status: API Key telah disimpan (terenkripsi AES-256-GCM).</string>
+    <string name="parent_api_status_empty">Status: Belum diisi. Masukkan API Key untuk aktifkan chat.</string>
+    <string name="btn_save_api">Simpan API Key</string>
+    <string name="btn_clear_api">Padam</string>
+    <string name="parent_api_empty_toast">Sila masukkan API Key terlebih dahulu.</string>
+    <string name="parent_api_saved_toast">API Key berjaya disimpan secara selamat.</string>
+    <string name="parent_api_cleared_toast">API Key telah dipadam.</string>
+
+    <string name="parent_filter_title">Penapis Local Tersuai (.json / .txt)</string>
+    <string name="parent_filter_status_set">Status: Senarai tersuai aktif (%1$d aksara, terenkripsi).</string>
+    <string name="parent_filter_status_empty">Status: Guna penapis lalai sahaja. Anda boleh import fail .json atau .txt.</string>
+    <string name="btn_import_filter">Import (.json/.txt)</string>
+    <string name="btn_export_filter">Export (.json)</string>
+    <string name="parent_filter_empty_toast">Fail yang dipilih kosong.</string>
+    <string name="parent_filter_imported_toast">Senarai penapis berjaya diimport.</string>
+    <string name="parent_filter_exported_toast">Senarai penapis berjaya dieksport.</string>
+    <string name="parent_filter_error_toast">Gagal membaca atau menulis fail.</string>
+
+    <string name="parent_general_title">Tetapan Umum</string>
+    <string name="switch_dark_theme">Tema Gelap (Dark Midnight)</string>
+    <string name="btn_change_pin">Tukar PIN Ibu Bapa</string>
+
+    <string name="parent_history_title">Log Sejarah Perbualan</string>
+    <string name="parent_history_count">Jumlah rekod tersimpan: %1$d mesej</string>
+    <string name="parent_history_empty">Belum ada sejarah perbualan lagi.</string>
 </resources>

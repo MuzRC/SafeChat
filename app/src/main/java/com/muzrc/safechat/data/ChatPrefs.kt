@@ -43,6 +43,24 @@ class ChatPrefs(context: Context) {
             }
         }
 
+    var pinHash: String
+        get() = prefs.getString(KEY_PIN_HASH, "") ?: ""
+        set(value) = prefs.edit().putString(KEY_PIN_HASH, value).apply()
+
+    var pinSalt: String
+        get() = prefs.getString(KEY_PIN_SALT, "") ?: ""
+        set(value) = prefs.edit().putString(KEY_PIN_SALT, value).apply()
+
+    var pinFailedCount: Int
+        get() = prefs.getInt(KEY_PIN_FAILED_COUNT, 0)
+        set(value) = prefs.edit().putInt(KEY_PIN_FAILED_COUNT, value).apply()
+
+    var pinLockUntilElapsed: Long
+        get() = prefs.getLong(KEY_PIN_LOCK_UNTIL, 0L)
+        set(value) = prefs.edit().putLong(KEY_PIN_LOCK_UNTIL, value).apply()
+
+    fun hasPin(): Boolean = pinHash.isNotBlank() && pinSalt.isNotBlank()
+
     fun getEncryptedHistory(): String {
         val raw = prefs.getString(KEY_HISTORY_LOGS, "") ?: ""
         if (raw.isEmpty()) return "[]"
@@ -60,5 +78,9 @@ class ChatPrefs(context: Context) {
         private const val KEY_SESSION_ID = "current_session_id"
         private const val KEY_CUSTOM_FILTER_JSON = "enc_custom_filter_json"
         private const val KEY_HISTORY_LOGS = "enc_history_logs"
+        private const val KEY_PIN_HASH = "pin_hash"
+        private const val KEY_PIN_SALT = "pin_salt"
+        private const val KEY_PIN_FAILED_COUNT = "pin_failed_count"
+        private const val KEY_PIN_LOCK_UNTIL = "pin_lock_until"
     }
 }

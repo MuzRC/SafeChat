@@ -1,5 +1,6 @@
 package com.muzrc.safechat
 
+import android.content.Intent
 import android.os.Bundle
 import android.os.SystemClock
 import android.view.View
@@ -8,7 +9,6 @@ import android.widget.Button
 import android.widget.EditText
 import android.widget.LinearLayout
 import android.widget.TextView
-import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.ContextCompat
 import androidx.recyclerview.widget.LinearLayoutManager
@@ -21,6 +21,7 @@ import com.muzrc.safechat.model.ChatMessage
 import com.muzrc.safechat.safety.FilterResult
 import com.muzrc.safechat.safety.SafetyFilter
 import com.muzrc.safechat.ui.ChatAdapter
+import com.muzrc.safechat.ui.PinGateDialog
 import java.util.UUID
 import java.util.concurrent.Executors
 
@@ -71,6 +72,11 @@ class MainActivity : AppCompatActivity() {
         loadSessionMessages()
     }
 
+    override fun onResume() {
+        super.onResume()
+        applyTheme(prefs.isDarkTheme)
+    }
+
     private fun bindViews() {
         rootContainer = findViewById(R.id.rootContainer)
         topBar = findViewById(R.id.topBar)
@@ -97,6 +103,7 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun setupListeners() {
+        // Pintu rahsia Ibu Bapa: ketuk tajuk 5 kali dalam 3 saat (tanpa petunjuk teks)
         tvTitle.setOnClickListener {
             val now = SystemClock.elapsedRealtime()
             if (now - firstTapTime > 3000L) {
@@ -108,7 +115,9 @@ class MainActivity : AppCompatActivity() {
             if (titleTapCount >= 5) {
                 titleTapCount = 0
                 firstTapTime = 0L
-                Toast.makeText(this, getString(R.string.msg_parent_placeholder), Toast.LENGTH_SHORT).show()
+                PinGateDialog.show(this, prefs) {
+                    startActivity(Intent(this, ParentActivity::class.java))
+                }
             }
         }
 
