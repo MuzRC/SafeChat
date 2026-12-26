@@ -37,7 +37,10 @@ Package Name  : com.muzrc.safechat
 - Enjin AI & Keselamatan Perbualan:
   * Model: gemini-3.5-flash-lite dengan safetySettings BLOCK_LOW_AND_ABOVE untuk semua 4 kategori.
   * System Instruction (DWI-BAHASA AUTO): Menyokong Bahasa Melayu dan Bahasa Inggeris secara automatik mengikut bahasa soalan pengguna, anti-jailbreak, dan anti-PII.
-  * Tapisan Local (SafetyFilter.kt): Regex PII, frasa PII, kata kunci keselamatan Bahasa Melayu & Bahasa Inggeris, serta sokongan senarai tersuai ibu bapa (.json berstruktur & sandaran .txt).
+  * Tapisan Local (SafetyFilter.kt): Regex PII, frasa PII, kata kunci keselamatan Bahasa Melayu & Bahasa Inggeris, serta sokongan senarai tersuai ibu bapa (.json berstruktur & teks baris/koma).
+- Panel Ibu Bapa (KEMASKINI TERKINI):
+  * Kad Log Sejarah Perbualan telah dibuang (semakan dibuat terus di skrin utama).
+  * Kad Penapis Local & Info Sensitif kini mempunyai kotak input terus (etCustomFilter) + butang Simpan Senarai Penapis, di samping butang Import (.json/.txt) dan Export (.json).
 - In-App Updater (FASA 3 - AKTIF & DISAHKAN):
   * Butang manual "Semak Kemaskini", "Muat Turun" / "Batal Muat Turun", dan "Pasang APK Tersimpan" terletak di bahagian atas Panel Ibu Bapa (ParentActivity.kt).
   * ApkDownloadService.kt (ForegroundService dataSync + WakeLock/WifiLock) & ApkInstaller.kt (auto-install satu kali anti-freeze melalui FileProvider).
@@ -53,22 +56,25 @@ Package Name  : com.muzrc.safechat
 - FIX SIGNING (SafeChat_Fix_Signing.zip): Pembuangan blok signingConfigs lama dalam app/build.gradle.kts.
 - FASA 3 (SafeChat_Fasa3.zip): Sistem In-App Updater lengkap + pengaktifan penuh pengoptimuman R8.
 - FASA 4 (SafeChat_Fasa4.zip): Templat penapis JSON & senarai semak ujian lapangan.
-- KEMASKINI DWI-BAHASA (DIJANA DALAM SafeChat_Dwibahasa.zip): Mengemaskini KidPromptConfig.kt supaya SafeChat boleh membalas secara automatik dalam Bahasa Melayu atau Bahasa Inggeris mengikut bahasa soalan anak.
+- KEMASKINI DWI-BAHASA (SafeChat_Dwibahasa.zip): KidPromptConfig.kt mod dwi-bahasa automatik (BM & BI).
+- KEMASKINI PANEL IBU BAPA (DIJANA DALAM SafeChat_Panel_Kemaskini.zip): Membuang Kad Log Sejarah Perbualan dari Panel Ibu Bapa dan menambah kotak input terus info sensitif (etCustomFilter + btnSaveFilter) dalam Kad Penapis Local & Info Sensitif.
 
 [SEDANG DILAKSANAKAN]
-- Ekstrak SafeChat_Dwibahasa.zip di Termux dan push ke GitHub MuzRC/SafeChat, kemudian teruskan ujian lapangan di Realme 9i & tablet ZMX XT30J.
+- Ekstrak SafeChat_Panel_Kemaskini.zip di Termux dan push ke GitHub MuzRC/SafeChat, kemudian uji di Realme 9i & tablet ZMX XT30J.
 
 [DALAM PERANCANGAN]
 - Pemantauan kestabilan penggunaan harian oleh anak & kemaskini senarai hitam .json mengikut keperluan.
 
 ------------------------------------------------------------
-3. REKOD PERUBAHAN STRUKTUR FAIL (KEMASKINI DWI-BAHASA)
+3. REKOD PERUBAHAN STRUKTUR FAIL (KEMASKINI PANEL IBU BAPA)
 ------------------------------------------------------------
 [DITAMBAH]
 - Tiada
 
 [DIUBAH]
-- app/src/main/java/com/muzrc/safechat/safety/KidPromptConfig.kt
+- app/src/main/res/layout/activity_parent.xml
+- app/src/main/java/com/muzrc/safechat/ParentActivity.kt
+- app/src/main/res/values/strings.xml
 - handoff.txt
 
 [DIPADAM]

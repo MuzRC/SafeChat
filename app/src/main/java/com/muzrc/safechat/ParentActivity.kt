@@ -17,7 +17,6 @@ import android.widget.Toast
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.ContextCompat
-import com.muzrc.safechat.data.ChatHistoryManager
 import com.muzrc.safechat.data.ChatPrefs
 import com.muzrc.safechat.ui.PinGateDialog
 import com.muzrc.safechat.updater.ApkDownloadService
@@ -28,15 +27,11 @@ import com.muzrc.safechat.updater.UpdateManager
 import java.io.BufferedReader
 import java.io.File
 import java.io.InputStreamReader
-import java.text.SimpleDateFormat
-import java.util.Date
-import java.util.Locale
 import java.util.concurrent.Executors
 
 class ParentActivity : AppCompatActivity() {
 
     private lateinit var prefs: ChatPrefs
-    private lateinit var historyManager: ChatHistoryManager
     private val executor = Executors.newSingleThreadExecutor()
 
     private lateinit var btnBack: Button
@@ -52,12 +47,12 @@ class ParentActivity : AppCompatActivity() {
     private lateinit var btnSaveApiKey: Button
     private lateinit var btnClearApiKey: Button
     private lateinit var tvFilterStatus: TextView
+    private lateinit var etCustomFilter: EditText
+    private lateinit var btnSaveFilter: Button
     private lateinit var btnImportFilter: Button
     private lateinit var btnExportFilter: Button
     private lateinit var switchDarkTheme: Switch
     private lateinit var btnChangePin: Button
-    private lateinit var tvHistoryCount: TextView
-    private lateinit var tvHistoryLog: TextView
 
     private var availableUpdate: UpdateInfo? = null
 
@@ -113,13 +108,12 @@ class ParentActivity : AppCompatActivity() {
         setContentView(R.layout.activity_parent)
 
         prefs = ChatPrefs(this)
-        historyManager = ChatHistoryManager(prefs)
 
         bindViews()
         setupListeners()
         refreshStatus()
         refreshSavedApkButton()
-        loadHistoryLog()
+        etCustomFilter.setText(prefs.customFilterJson)
     }
 
     override fun onStart() {
@@ -159,12 +153,12 @@ class ParentActivity : AppCompatActivity() {
         btnSaveApiKey = findViewById(R.id.btnSaveApiKey)
         btnClearApiKey = findViewById(R.id.btnClearApiKey)
         tvFilterStatus = findViewById(R.id.tvFilterStatus)
+        etCustomFilter = findViewById(R.id.etCustomFilter)
+        btnSaveFilter = findViewById(R.id.btnSaveFilter)
         btnImportFilter = findViewById(R.id.btnImportFilter)
         btnExportFilter = findViewById(R.id.btnExportFilter)
         switchDarkTheme = findViewById(R.id.switchDarkTheme)
         btnChangePin = findViewById(R.id.btnChangePin)
-        tvHistoryCount = findViewById(R.id.tvHistoryCount)
-        tvHistoryLog = findViewById(R.id.tvHistoryLog)
     }
 
     private fun setupListeners() {
@@ -248,6 +242,18 @@ class ParentActivity : AppCompatActivity() {
             Toast.makeText(this, getString(R.string.parent_api_cleared_toast), Toast.LENGTH_SHORT).show()
         }
 
+        btnSaveFilter.setOnClickListener {
+            val raw = etCustomFilter.text.toString().trim()
+            prefs.customFilterJson = raw
+            refreshStatus()
+            Toast.makeText(
+                this,
+                if (raw.isEmpty()) getString(R.string.parent_filter_cleared_toast)
+                else getString(R.string.parent_filter_saved_toast),
+                Toast.LENGTH_SHORT
+            ).show()
+        }
+
         btnImportFilter.setOnClickListener {
             importFilterLauncher.launch(arrayOf("application/json", "text/plain", "*/*"))
         }
@@ -308,6 +314,7 @@ class ParentActivity : AppCompatActivity() {
                 return
             }
             prefs.customFilterJson = content
+            etCustomFilter.setText(content)
             refreshStatus()
             Toast.makeText(this, getString(R.string.parent_filter_imported_toast), Toast.LENGTH_SHORT).show()
         } catch (_: Exception) {
@@ -328,23 +335,5 @@ class ParentActivity : AppCompatActivity() {
         } catch (_: Exception) {
             Toast.makeText(this, getString(R.string.parent_filter_error_toast), Toast.LENGTH_SHORT).show()
         }
-    }
-
-    private fun loadHistoryLog() {
-        val all = historyManager.getAllMessages()
-        tvHistoryCount.text = getString(R.string.parent_history_count, all.size)
-        if (all.isEmpty()) {
-            tvHistoryLog.text = getString(R.string.parent_history_empty)
-            return
-        }
-        val sdf = SimpleDateFormat("dd/MM HH:mm", Locale.getDefault())
-        val sb = StringBuilder()
-        for (m in all.takeLast(60).reversed()) {
-            val timeStr = sdf.format(Date(m.timestamp))
-            val who = if (m.role == "user") "Anak" else "AI"
-            val tag = if (!m.blockedReason.isNullOrBlank()) " [DISEKAT: ${m.blockedReason}]" else ""
-            sb.append("[$timeStr] $who$tag: ${m.text}\n\n")
-        }
-        tvHistoryLog.text = sb.toString().trim()
     }
 }

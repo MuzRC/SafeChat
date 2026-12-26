@@ -205,7 +205,7 @@
             </LinearLayout>
         </LinearLayout>
 
-        <!-- Kad 2: Penapis Local (.json / .txt) -->
+        <!-- Kad 2: Penapis Local Tersuai (Taip Terus + Import/Export .json / .txt) -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -230,10 +230,38 @@
                 android:textColor="@color/dark_text_secondary"
                 android:textSize="13sp" />
 
-            <LinearLayout
+            <EditText
+                android:id="@+id/etCustomFilter"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="10dp"
+                android:background="@drawable/bg_input_dark"
+                android:gravity="top|start"
+                android:hint="@string/parent_filter_hint"
+                android:inputType="textMultiLine"
+                android:minLines="4"
+                android:maxLines="10"
+                android:padding="12dp"
+                android:textColor="@color/dark_text_primary"
+                android:textColorHint="@color/dark_text_secondary"
+                android:textSize="13sp" />
+
+            <Button
+                android:id="@+id/btnSaveFilter"
+                android:layout_width="match_parent"
+                android:layout_height="44dp"
+                android:layout_marginTop="10dp"
+                android:background="@drawable/bg_button_accent"
+                android:text="@string/btn_save_filter"
+                android:textAllCaps="false"
+                android:textColor="@color/white"
+                android:textSize="14sp"
+                android:textStyle="bold" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
                 android:orientation="horizontal">
 
                 <Button
@@ -241,12 +269,11 @@
                     android:layout_width="0dp"
                     android:layout_height="44dp"
                     android:layout_weight="1"
-                    android:background="@drawable/bg_button_accent"
+                    android:background="@drawable/bg_chip_dark"
                     android:text="@string/btn_import_filter"
                     android:textAllCaps="false"
-                    android:textColor="@color/white"
-                    android:textSize="14sp"
-                    android:textStyle="bold" />
+                    android:textColor="@color/dark_text_primary"
+                    android:textSize="14sp" />
 
                 <Button
                     android:id="@+id/btnExportFilter"
@@ -267,6 +294,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="14dp"
+            android:layout_marginBottom="16dp"
             android:background="@drawable/bg_bubble_ai_dark"
             android:orientation="vertical"
             android:padding="16dp">
@@ -298,43 +326,6 @@
                 android:textAllCaps="false"
                 android:textColor="@color/dark_text_primary"
                 android:textSize="14sp" />
-        </LinearLayout>
-
-        <!-- Kad 4: Log Sejarah Perbualan -->
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="14dp"
-            android:background="@drawable/bg_bubble_ai_dark"
-            android:orientation="vertical"
-            android:padding="16dp">
-
-            <TextView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:text="@string/parent_history_title"
-                android:textColor="@color/dark_text_primary"
-                android:textSize="17sp"
-                android:textStyle="bold" />
-
-            <TextView
-                android:id="@+id/tvHistoryCount"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="4dp"
-                android:textColor="@color/dark_text_secondary"
-                android:textSize="13sp" />
-
-            <TextView
-                android:id="@+id/tvHistoryLog"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="10dp"
-                android:background="@drawable/bg_input_dark"
-                android:lineSpacingExtra="4dp"
-                android:padding="12dp"
-                android:textColor="@color/dark_text_primary"
-                android:textSize="13sp" />
         </LinearLayout>
 
     </LinearLayout>

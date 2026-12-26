@@ -53,11 +53,19 @@
     <string name="parent_api_saved_toast">API Key berjaya disimpan secara selamat.</string>
     <string name="parent_api_cleared_toast">API Key telah dipadam.</string>
 
-    <string name="parent_filter_title">Penapis Local Tersuai (.json / .txt)</string>
+    <string name="parent_filter_title">Penapis Local &amp; Info Sensitif</string>
     <string name="parent_filter_status_set">Status: Senarai tersuai aktif (%1$d aksara, terenkripsi).</string>
-    <string name="parent_filter_status_empty">Status: Guna penapis lalai sahaja. Anda boleh import fail .json atau .txt.</string>
+    <string name="parent_filter_status_empty">Status: Guna penapis lalai sahaja. Taip info sensitif di bawah atau import .json/.txt.</string>
+    <string name="parent_filter_hint">Taip info sensitif yang mesti disekat (satu setiap baris atau koma):
+Contoh:
+nama penuh anak
+nama sekolah
+alamat rumah</string>
+    <string name="btn_save_filter">Simpan Senarai Penapis</string>
     <string name="btn_import_filter">Import (.json/.txt)</string>
     <string name="btn_export_filter">Export (.json)</string>
+    <string name="parent_filter_saved_toast">Senarai penapis berjaya disimpan (terenkripsi).</string>
+    <string name="parent_filter_cleared_toast">Senarai penapis tersuai telah dikosongkan.</string>
     <string name="parent_filter_empty_toast">Fail yang dipilih kosong.</string>
     <string name="parent_filter_imported_toast">Senarai penapis berjaya diimport.</string>
     <string name="parent_filter_exported_toast">Senarai penapis berjaya dieksport.</string>
@@ -66,8 +74,4 @@
     <string name="parent_general_title">Tetapan Umum</string>
     <string name="switch_dark_theme">Tema Gelap (Dark Midnight)</string>
     <string name="btn_change_pin">Tukar PIN Ibu Bapa</string>
-
-    <string name="parent_history_title">Log Sejarah Perbualan</string>
-    <string name="parent_history_count">Jumlah rekod tersimpan: %1$d mesej</string>
-    <string name="parent_history_empty">Belum ada sejarah perbualan lagi.</string>
 </resources>
