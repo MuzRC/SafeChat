@@ -32,7 +32,7 @@ Package Name  : com.muzrc.safechat
 - Aliran Kerja GitHub Actions (build-apk.yml - DISUSUN SEMULA DARI MTKLauncher):
   * Pengiraan versi automatik (APP_VERSION & VERSION_CODE) berdasarkan jumlah commit.
   * Penjanaan nota keluaran Bahasa Melayu automatik melalui Gemini 3.5 Flash Lite (jika secrets.GEMINI_API_KEY wujud, dengan sandaran log commit).
-  * Zipalign + apksigner (KEYSTORE_BASE64, KEY_ALIAS, STORE_PASSWORD, KEY_PASSWORD).
+  * Build unsigned APK dari Gradle, kemudian zipalign + apksigner dalam Langkah 7 menggunakan secrets (KEYSTORE_BASE64, KEY_ALIAS, STORE_PASSWORD, KEY_PASSWORD).
   * Penerbitan GitHub Release automatik & kemaskini version.json ke repo ([skip ci]).
 - Enjin AI & Keselamatan Perbualan:
   * Model: gemini-3.5-flash-lite dengan safetySettings BLOCK_LOW_AND_ABOVE untuk semua 4 kategori.
@@ -49,32 +49,25 @@ Package Name  : com.muzrc.safechat
 2. REKOD KERJA (SUDAH / SEDANG / PERANCANGAN)
 ------------------------------------------------------------
 [SUDAH DILAKSANAKAN]
-- FASA 1 (DIJANA DALAM SafeChat_Fasa1.zip): Rangka projek Gradle, AndroidManifest, enkripsi AES-256-GCM, SafetyFilter, GeminiApiClient, ChatAdapter, dan MainActivity.
-- FASA 2 (DIJANA DALAM SafeChat_Fasa2.zip): Naik taraf .github/workflows/build-apk.yml mengikut templat MTKLauncher (penomboran versi automatik, nota keluaran Gemini 3.5 Flash Lite, zipalign/apksigner, GitHub Release, auto-kemaskini version.json, cache Gradle & parallel) + Panel Ibu Bapa ber-PIN penuh (PinSecurity, PinGateDialog, ParentActivity, input BYOK API Key, import/export penapis .json/.txt, log sejarah sembang, dan suis dwi-tema).
+- FASA 1 (SafeChat_Fasa1.zip): Rangka projek Gradle, AndroidManifest, enkripsi AES-256-GCM, SafetyFilter, GeminiApiClient, ChatAdapter, dan MainActivity.
+- FASA 2 (SafeChat_Fasa2.zip): Naik taraf .github/workflows/build-apk.yml mengikut templat MTKLauncher + Panel Ibu Bapa ber-PIN penuh.
+- FIX SIGNING (SafeChat_Fix_Signing.zip): Membuang blok signingConfigs lama dalam app/build.gradle.kts yang menyebabkan ralat 'SigningConfig "release" is missing required property "storeFile"' semasa compileRelease APK; tandatangan APK kini dikendalikan sepenuhnya oleh zipalign + apksigner pada Langkah 7 build-apk.yml.
 
 [SEDANG DILAKSANAKAN]
-- Ekstrak SafeChat_Fasa2.zip di Termux dan push ke GitHub MuzRC/SafeChat untuk sahkan binaan Release APK, GitHub Release & version.json hijau.
+- Ekstrak SafeChat_Fix_Signing.zip di Termux dan push ke GitHub MuzRC/SafeChat untuk sahkan binaan Release APK, GitHub Release & version.json hijau.
 
 [DALAM PERANCANGAN]
 - Fasa 3: Sistem In-App Updater (auto-download skrin padam + auto-install anti-freeze) + pengoptimuman R8 release.
 - Fasa 4: Ujian lapangan di Realme 9i -> pasang di tablet ZMX XT30J -> whitelist com.muzrc.safechat dalam MTKLauncher.
 
 ------------------------------------------------------------
-3. REKOD PERUBAHAN STRUKTUR FAIL (FASA 2)
+3. REKOD PERUBAHAN STRUKTUR FAIL (FIX SIGNING)
 ------------------------------------------------------------
 [DITAMBAH]
-- app/src/main/java/com/muzrc/safechat/safety/PinSecurity.kt
-- app/src/main/java/com/muzrc/safechat/ui/PinGateDialog.kt
-- app/src/main/java/com/muzrc/safechat/ParentActivity.kt
-- app/src/main/res/layout/dialog_pin_gate.xml
-- app/src/main/res/layout/activity_parent.xml
+- Tiada
 
 [DIUBAH]
-- .github/workflows/build-apk.yml
-- app/src/main/AndroidManifest.xml
-- app/src/main/java/com/muzrc/safechat/data/ChatPrefs.kt
-- app/src/main/java/com/muzrc/safechat/MainActivity.kt
-- app/src/main/res/values/strings.xml
+- app/build.gradle.kts
 - handoff.txt
 
 [DIPADAM]
