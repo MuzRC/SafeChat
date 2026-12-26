@@ -1,6 +1,6 @@
 {
-  "latestVersion": "1.0.6",
-  "versionCode": 6,
-  "releaseNotes": "- Proses kemas kini aplikasi kini lebih mudah dan lancar, di mana aplikasi akan memuat turun dan memasang versi baharu secara automatik tanpa perlu anda lakukannya secara manual.\n- Prestasi aplikasi telah dipertingkatkan agar berjalan lebih lancar dan pantas pada peranti anda.",
-  "downloadUrl": "https://github.com/MuzRC/SafeChat/releases/download/v1.0.6/SafeChat-v1.0.6-signed.apk"
+  "latestVersion": "1.0.8",
+  "versionCode": 8,
+  "releaseNotes": "- Menambah templat penapis baharu untuk pengurusan mesej yang lebih lancar.\n- Mempertingkatkan kestabilan aplikasi melalui penambahbaikan senarai semak ujian menyeluruh.",
+  "downloadUrl": "https://github.com/MuzRC/SafeChat/releases/download/v1.0.8/SafeChat-v1.0.8-signed.apk"
 }
