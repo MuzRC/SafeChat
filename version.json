@@ -1,0 +1,6 @@
+{
+  "latestVersion": "1.0.4",
+  "versionCode": 4,
+  "releaseNotes": "- Peningkatan kestabilan aplikasi untuk memastikan proses pemasangan berjalan lancar pada peranti anda.\n- Pengenalan Panel Ibu Bapa yang dilindungi kata laluan PIN untuk kawalan yang lebih selamat.\n- Sokongan ciri kunci sendiri (BYOK) untuk privasi mesej yang lebih terjamin.\n- Kemudahan untuk mengimport dan mengeksport tetapan penapis dengan lebih mudah.\n- Paparan antara muka perbualan yang lebih kemas dan selesa digunakan.",
+  "downloadUrl": "https://github.com/MuzRC/SafeChat/releases/download/v1.0.4/SafeChat-v1.0.4-signed.apk"
+}
