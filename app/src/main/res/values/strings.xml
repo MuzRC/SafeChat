@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">SafeChat</string>
+    <string name="btn_new_chat">Sembang Baru</string>
+    <string name="hint_input">Tanya soalan di sini...</string>
+    <string name="btn_send">Hantar</string>
+    <string name="status_thinking">Sedang berfikir...</string>
+    <string name="empty_greeting">Hai! Jom belajar sama-sama. Pilih soalan atau taip sendiri di bawah.</string>
+    <string name="chip_science">Fakta sains menarik</string>
+    <string name="chip_math">Tanya kuiz sifir</string>
+    <string name="chip_story">Cerita pendek haiwan</string>
+    <string name="msg_no_api_key">Minta ibu bapa masukkan tetapan API Key dahulu ya.</string>
+    <string name="msg_network_error">Alamak, internet tengah berehat sekejap. Cuba tanya lagi nanti ya!</string>
+    <string name="msg_blocked_pii">Eh, jangan kongsi maklumat peribadi macam nombor telefon, alamat, atau nama sekolah di sini ya. Jom kita tanya pasal sains atau cerita haiwan!</string>
+    <string name="msg_blocked_safety">Maaf, topik ini tidak sesuai untuk kita bincangkan. Jom kita tanya pasal sains atau cerita haiwan!</string>
+    <string name="msg_parent_placeholder">Panel Ibu Bapa akan diaktifkan pada Fasa 2.</string>
+</resources>
