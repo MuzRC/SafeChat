@@ -49,31 +49,23 @@ Package Name  : com.muzrc.safechat
 - FASA 1 (SafeChat_Fasa1.zip): Rangka projek Gradle, AndroidManifest, enkripsi AES-256-GCM, SafetyFilter, GeminiApiClient, ChatAdapter, dan MainActivity.
 - FASA 2 (SafeChat_Fasa2.zip): Naik taraf .github/workflows/build-apk.yml mengikut templat MTKLauncher + Panel Ibu Bapa ber-PIN penuh.
 - FIX SIGNING (SafeChat_Fix_Signing.zip): Pembuangan blok signingConfigs lama dalam app/build.gradle.kts supaya selari dengan apksigner di GitHub Actions.
-- FASA 3 (DIJANA DALAM SafeChat_Fasa3.zip): Sistem In-App Updater lengkap (UpdateModels, UpdateManager, ApkDownloadService ForegroundService dataSync + WakeLock/WifiLock, ApkInstaller auto-install satu-kali anti-freeze melalui FileProvider + file_paths.xml), kad Kemas Kini Aplikasi di Panel Ibu Bapa, serta pengaktifan penuh pengoptimuman R8 (isMinifyEnabled + isShrinkResources + proguard-rules.pro).
+- FASA 3 (SafeChat_Fasa3.zip): Sistem In-App Updater lengkap + pengaktifan penuh pengoptimuman R8.
+- FASA 4 (DIJANA DALAM SafeChat_Fasa4.zip): Penyediaan templat fail penapis local berstruktur (safechat_penapis_templat.json) dan senarai semak ujian lapangan lengkap (SENARAI_SEMAK_FASA4.txt) untuk Realme 9i, tablet ZMX XT30J, serta integrasi whitelist MTKLauncher.
 
 [SEDANG DILAKSANAKAN]
-- Ekstrak SafeChat_Fasa3.zip di Termux dan push ke GitHub MuzRC/SafeChat untuk sahkan binaan Release APK R8 hijau.
+- Ujian lapangan penuh di telefon Realme 9i (BYOK, tapisan PII local, tapisan keselamatan, import/export .json, dan In-App Updater) -> pasang di tablet ZMX XT30J -> whitelist com.muzrc.safechat dalam MTKLauncher.
 
 [DALAM PERANCANGAN]
-- Fasa 4: Ujian lapangan penuh di telefon Realme 9i (BYOK, tapisan PII local, tapisan keselamatan, dan In-App Updater) -> pasang di tablet ZMX XT30J -> whitelist com.muzrc.safechat dalam MTKLauncher.
+- Pemantauan kestabilan penggunaan harian oleh anak & kemaskini senarai hitam .json mengikut keperluan.
 
 ------------------------------------------------------------
-3. REKOD PERUBAHAN STRUKTUR FAIL (FASA 3)
+3. REKOD PERUBAHAN STRUKTUR FAIL (FASA 4)
 ------------------------------------------------------------
 [DITAMBAH]
-- app/src/main/res/xml/file_paths.xml
-- app/src/main/java/com/muzrc/safechat/updater/UpdateModels.kt
-- app/src/main/java/com/muzrc/safechat/updater/UpdateManager.kt
-- app/src/main/java/com/muzrc/safechat/updater/ApkInstaller.kt
-- app/src/main/java/com/muzrc/safechat/updater/ApkDownloadService.kt
+- safechat_penapis_templat.json
+- SENARAI_SEMAK_FASA4.txt
 
 [DIUBAH]
-- app/build.gradle.kts
-- app/proguard-rules.pro
-- app/src/main/AndroidManifest.xml
-- app/src/main/res/layout/activity_parent.xml
-- app/src/main/java/com/muzrc/safechat/ParentActivity.kt
-- app/src/main/res/values/strings.xml
 - handoff.txt
 
 [DIPADAM]
