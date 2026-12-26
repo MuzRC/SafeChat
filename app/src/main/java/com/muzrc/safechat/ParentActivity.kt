@@ -16,7 +16,9 @@ import android.widget.TextView
 import android.widget.Toast
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
+import androidx.appcompat.app.AppCompatDelegate
 import androidx.core.content.ContextCompat
+import androidx.core.os.LocaleListCompat
 import com.muzrc.safechat.data.ChatPrefs
 import com.muzrc.safechat.ui.PinGateDialog
 import com.muzrc.safechat.updater.ApkDownloadService
@@ -51,6 +53,8 @@ class ParentActivity : AppCompatActivity() {
     private lateinit var btnSaveFilter: Button
     private lateinit var btnImportFilter: Button
     private lateinit var btnExportFilter: Button
+    private lateinit var btnLangMs: Button
+    private lateinit var btnLangEn: Button
     private lateinit var switchDarkTheme: Switch
     private lateinit var btnChangePin: Button
 
@@ -113,6 +117,7 @@ class ParentActivity : AppCompatActivity() {
         setupListeners()
         refreshStatus()
         refreshSavedApkButton()
+        updateLanguageButtons()
         etCustomFilter.setText(prefs.customFilterJson)
     }
 
@@ -157,6 +162,8 @@ class ParentActivity : AppCompatActivity() {
         btnSaveFilter = findViewById(R.id.btnSaveFilter)
         btnImportFilter = findViewById(R.id.btnImportFilter)
         btnExportFilter = findViewById(R.id.btnExportFilter)
+        btnLangMs = findViewById(R.id.btnLangMs)
+        btnLangEn = findViewById(R.id.btnLangEn)
         switchDarkTheme = findViewById(R.id.switchDarkTheme)
         btnChangePin = findViewById(R.id.btnChangePin)
     }
@@ -262,6 +269,9 @@ class ParentActivity : AppCompatActivity() {
             exportFilterLauncher.launch("safechat_penapis.json")
         }
 
+        btnLangMs.setOnClickListener { switchAppLanguage("ms") }
+        btnLangEn.setOnClickListener { switchAppLanguage("en") }
+
         switchDarkTheme.isChecked = prefs.isDarkTheme
         switchDarkTheme.setOnCheckedChangeListener { _, isChecked ->
             prefs.isDarkTheme = isChecked
@@ -271,6 +281,47 @@ class ParentActivity : AppCompatActivity() {
             PinGateDialog.show(this, prefs, forceSetup = true) {
                 Toast.makeText(this, getString(R.string.pin_changed_toast), Toast.LENGTH_SHORT).show()
             }
+        }
+    }
+
+    private fun switchAppLanguage(langTag: String) {
+        val current = getActiveLanguageTag()
+        if (current == langTag) return
+        prefs.appLanguage = langTag
+        val langName = if (langTag == "en") {
+            getString(R.string.btn_lang_en)
+        } else {
+            getString(R.string.btn_lang_ms)
+        }
+        Toast.makeText(this, getString(R.string.lang_changed_toast, langName), Toast.LENGTH_SHORT).show()
+        AppCompatDelegate.setApplicationLocales(LocaleListCompat.forLanguageTags(langTag))
+    }
+
+    private fun getActiveLanguageTag(): String {
+        val locales = AppCompatDelegate.getApplicationLocales()
+        if (!locales.isEmpty) {
+            val tag = locales.toLanguageTags()
+            if (tag.startsWith("en")) return "en"
+            if (tag.startsWith("ms")) return "ms"
+        }
+        return prefs.appLanguage
+    }
+
+    private fun updateLanguageButtons() {
+        val activeLang = getActiveLanguageTag()
+        val activeColor = ContextCompat.getColor(this, R.color.white)
+        val inactiveColor = ContextCompat.getColor(this, R.color.dark_text_primary)
+
+        if (activeLang == "en") {
+            btnLangEn.setBackgroundResource(R.drawable.bg_button_accent)
+            btnLangEn.setTextColor(activeColor)
+            btnLangMs.setBackgroundResource(R.drawable.bg_chip_dark)
+            btnLangMs.setTextColor(inactiveColor)
+        } else {
+            btnLangMs.setBackgroundResource(R.drawable.bg_button_accent)
+            btnLangMs.setTextColor(activeColor)
+            btnLangEn.setBackgroundResource(R.drawable.bg_chip_dark)
+            btnLangEn.setTextColor(inactiveColor)
         }
     }
 

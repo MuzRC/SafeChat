@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">SafeChat</string>
+    <string name="btn_new_chat">Sembang Baru</string>
+    <string name="hint_input">Tanya soalan di sini...</string>
+    <string name="btn_send">Hantar</string>
+    <string name="status_thinking">Sedang berfikir...</string>
+    <string name="empty_greeting">Hai! Jom belajar sama-sama. Pilih soalan atau taip sendiri di bawah.</string>
+    <string name="chip_science">Fakta sains menarik</string>
+    <string name="chip_math">Tanya kuiz sifir</string>
+    <string name="chip_story">Cerita pendek haiwan</string>
+    <string name="msg_no_api_key">Minta ibu bapa masukkan tetapan API Key dahulu ya.</string>
+    <string name="msg_network_error">Alamak, internet tengah berehat sekejap. Cuba tanya lagi nanti ya!</string>
+    <string name="msg_blocked_pii">Eh, jangan kongsi maklumat peribadi macam nombor telefon, alamat, atau nama sekolah di sini ya. Jom kita tanya pasal sains atau cerita haiwan!</string>
+    <string name="msg_blocked_safety">Maaf, topik ini tidak sesuai untuk kita bincangkan. Jom kita tanya pasal sains atau cerita haiwan!</string>
+
+    <string name="sidebar_title">Pilih Karakter AI</string>
+    <string name="persona_cikgu_label">Cikgu Ceria</string>
+    <string name="persona_cikgu_sub">Sains, Matematik &amp; Ejaan</string>
+    <string name="persona_cerita_label">Kawan Bercerita</string>
+    <string name="persona_cerita_sub">Cerita Haiwan &amp; Teka-teki</string>
+    <string name="persona_english_label">Tutor English</string>
+    <string name="persona_english_sub">Praktis Bahasa Inggeris</string>
+    <string name="persona_adab_label">Ustaz / Nilai Murni</string>
+    <string name="persona_adab_sub">Adab &amp; Kisah Teladan</string>
+    <string name="mode_active_label">Mod aktif: %1$s</string>
+    <string name="persona_info_footer">Fokus: %1$s</string>
+    <string name="persona_changed_toast">Karakter ditukar ke %1$s</string>
+
+    <string name="btn_cancel">Batal</string>
+    <string name="btn_ok">OK</string>
+    <string name="btn_back">Kembali</string>
+
+    <string name="pin_title_setup">Cipta PIN Ibu Bapa</string>
+    <string name="pin_subtitle_setup">Masukkan 4 hingga 6 digit PIN untuk kunci Panel Ibu Bapa.</string>
+    <string name="pin_title_enter">Masukkan PIN Ibu Bapa</string>
+    <string name="pin_subtitle_enter">Akses dikhaskan untuk ibu bapa sahaja.</string>
+    <string name="pin_hint">PIN (4-6 digit)</string>
+    <string name="pin_hint_confirm">Ulang PIN</string>
+    <string name="pin_err_format">PIN mesti 4 hingga 6 digit nombor.</string>
+    <string name="pin_err_mismatch">PIN pengesahan tidak sepadan.</string>
+    <string name="pin_err_wrong">PIN salah. Cuba lagi.</string>
+    <string name="pin_err_locked">Terlalu banyak percubaan. Sila tunggu %1$d saat.</string>
+    <string name="pin_changed_toast">PIN Ibu Bapa berjaya dikemas kini.</string>
+
+    <string name="parent_title">Panel Ibu Bapa</string>
+    <string name="updater_title">Kemas Kini Aplikasi</string>
+    <string name="updater_status_idle">Tekan Semak Kemaskini untuk cari versi baharu.</string>
+    <string name="updater_current_ver">Versi semasa: v%1$s (Build %2$d)</string>
+    <string name="updater_checking">Menyemak kemas kini di GitHub...</string>
+    <string name="updater_available">Versi baharu tersedia: v%1$s</string>
+    <string name="updater_uptodate">Anda sudah guna versi terkini (v%1$s).</string>
+    <string name="updater_err_http">Gagal semak versi (HTTP %1$d).</string>
+    <string name="updater_err_network">Tidak dapat sambung ke pelayan kemas kini.</string>
+    <string name="updater_channel_name">Kemas Kini SafeChat</string>
+    <string name="updater_notif_downloading">Memuat turun SafeChat v%1$s...</string>
+    <string name="updater_notif_progress">Memuat turun SafeChat v%1$s (%2$d%%)</string>
+    <string name="updater_status_progress">Memuat turun... %1$d%%</string>
+    <string name="updater_notif_done">Muat turun selesai. Sedia dipasang.</string>
+    <string name="updater_status_done">Muat turun selesai.</string>
+    <string name="updater_status_error">Muat turun gagal. Cuba lagi nanti.</string>
+    <string name="updater_status_cancelled">Muat turun dibatalkan.</string>
+    <string name="btn_check_update">Semak Kemaskini</string>
+    <string name="btn_download_update">Muat Turun</string>
+    <string name="btn_cancel_download">Batal Muat Turun</string>
+    <string name="btn_install_saved">Pasang APK Tersimpan</string>
+    <string name="btn_install_saved_name">Pasang %1$s</string>
+
+    <string name="parent_api_title">API Key Gemini (BYOK)</string>
+    <string name="parent_api_hint">Tampal API Key di sini (AIza...)</string>
+    <string name="parent_api_status_set">Status: API Key telah disimpan (terenkripsi AES-256-GCM).</string>
+    <string name="parent_api_status_empty">Status: Belum diisi. Masukkan API Key untuk aktifkan chat.</string>
+    <string name="btn_save_api">Simpan API Key</string>
+    <string name="btn_clear_api">Padam</string>
+    <string name="parent_api_empty_toast">Sila masukkan API Key terlebih dahulu.</string>
+    <string name="parent_api_saved_toast">API Key berjaya disimpan secara selamat.</string>
+    <string name="parent_api_cleared_toast">API Key telah dipadam.</string>
+
+    <string name="parent_filter_title">Penapis Local &amp; Info Sensitif</string>
+    <string name="parent_filter_status_set">Status: Senarai tersuai aktif (%1$d aksara, terenkripsi).</string>
+    <string name="parent_filter_status_empty">Status: Guna penapis lalai sahaja. Taip info sensitif di bawah atau import .json/.txt.</string>
+    <string name="parent_filter_hint">Taip info sensitif yang mesti disekat (satu setiap baris atau koma):\nContoh:\nnama penuh anak\nnama sekolah\nalamat rumah</string>
+    <string name="btn_save_filter">Simpan Senarai Penapis</string>
+    <string name="btn_import_filter">Import (.json/.txt)</string>
+    <string name="btn_export_filter">Export (.json)</string>
+    <string name="parent_filter_saved_toast">Senarai penapis berjaya disimpan (terenkripsi).</string>
+    <string name="parent_filter_cleared_toast">Senarai penapis tersuai telah dikosongkan.</string>
+    <string name="parent_filter_empty_toast">Fail yang dipilih kosong.</string>
+    <string name="parent_filter_imported_toast">Senarai penapis berjaya diimport.</string>
+    <string name="parent_filter_exported_toast">Senarai penapis berjaya dieksport.</string>
+    <string name="parent_filter_error_toast">Gagal membaca atau menulis fail.</string>
+
+    <string name="parent_general_title">Tetapan Umum</string>
+    <string name="parent_lang_label">Bahasa Aplikasi</string>
+    <string name="btn_lang_ms">Bahasa Melayu</string>
+    <string name="btn_lang_en">English</string>
+    <string name="lang_changed_toast">Bahasa aplikasi ditukar ke %1$s</string>
+    <string name="switch_dark_theme">Tema Gelap (Dark Midnight)</string>
+    <string name="btn_change_pin">Tukar PIN Ibu Bapa</string>
+</resources>

@@ -25,6 +25,10 @@ class ChatPrefs(context: Context) {
         get() = prefs.getBoolean(KEY_DARK_THEME, true)
         set(value) = prefs.edit().putBoolean(KEY_DARK_THEME, value).apply()
 
+    var appLanguage: String
+        get() = prefs.getString(KEY_APP_LANGUAGE, "ms") ?: "ms"
+        set(value) = prefs.edit().putString(KEY_APP_LANGUAGE, value).apply()
+
     var currentSessionId: String
         get() = prefs.getString(KEY_SESSION_ID, "") ?: ""
         set(value) = prefs.edit().putString(KEY_SESSION_ID, value).apply()
@@ -79,6 +83,7 @@ class ChatPrefs(context: Context) {
         private const val PREFS_NAME = "safechat_prefs"
         private const val KEY_API_KEY = "enc_api_key"
         private const val KEY_DARK_THEME = "is_dark_theme"
+        private const val KEY_APP_LANGUAGE = "app_language"
         private const val KEY_SESSION_ID = "current_session_id"
         private const val KEY_PERSONA_ID = "selected_persona_id"
         private const val KEY_CUSTOM_FILTER_JSON = "enc_custom_filter_json"

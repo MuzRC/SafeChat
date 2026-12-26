@@ -4,4 +4,5 @@
 -keepclassmembers class com.muzrc.safechat.updater.** { *; }
 -keep class com.muzrc.safechat.updater.ApkDownloadService { *; }
 -keep class androidx.core.content.FileProvider { *; }
+-keep class androidx.appcompat.app.AppLocalesMetadataHolderService { *; }
 -dontwarn java.nio.file.**

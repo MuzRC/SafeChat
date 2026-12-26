@@ -11,7 +11,9 @@ import android.widget.LinearLayout
 import android.widget.TextView
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
+import androidx.appcompat.app.AppCompatDelegate
 import androidx.core.content.ContextCompat
+import androidx.core.os.LocaleListCompat
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.muzrc.safechat.data.ChatHistoryManager
@@ -70,10 +72,17 @@ class MainActivity : AppCompatActivity() {
     private var firstTapTime = 0L
 
     override fun onCreate(savedInstanceState: Bundle?) {
+        prefs = ChatPrefs(this)
+        val currentLocales = AppCompatDelegate.getApplicationLocales()
+        if (currentLocales.isEmpty) {
+            AppCompatDelegate.setApplicationLocales(
+                LocaleListCompat.forLanguageTags(prefs.appLanguage)
+            )
+        }
+
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_main)
 
-        prefs = ChatPrefs(this)
         historyManager = ChatHistoryManager(prefs)
         safetyFilter = SafetyFilter(prefs)
 
@@ -195,9 +204,10 @@ class MainActivity : AppCompatActivity() {
         prefs.selectedPersonaId = personaId
         updatePersonaUi()
         val persona = KidPromptConfig.getPersonaById(personaId)
+        val personaTitle = getString(persona.titleRes)
         Toast.makeText(
             this,
-            getString(R.string.persona_changed_toast, persona.title),
+            getString(R.string.persona_changed_toast, personaTitle),
             Toast.LENGTH_SHORT
         ).show()
 
@@ -217,8 +227,10 @@ class MainActivity : AppCompatActivity() {
     private fun updatePersonaUi() {
         val selectedId = prefs.selectedPersonaId
         val persona = KidPromptConfig.getPersonaById(selectedId)
-        tvSubtitleMode.text = getString(R.string.mode_active_label, persona.title)
-        tvActivePersonaInfo.text = getString(R.string.persona_info_footer, persona.subtitle)
+        val personaTitle = getString(persona.titleRes)
+        val personaSub = getString(persona.subtitleRes)
+        tvSubtitleMode.text = getString(R.string.mode_active_label, personaTitle)
+        tvActivePersonaInfo.text = getString(R.string.persona_info_footer, personaSub)
 
         val isDark = prefs.isDarkTheme
         val inactiveBg = if (isDark) R.drawable.bg_chip_dark else R.drawable.bg_chip_light
@@ -313,8 +325,9 @@ class MainActivity : AppCompatActivity() {
         setLoading(true)
         val snapshot = currentMessages.toList()
         val personaId = prefs.selectedPersonaId
+        val activeLang = getActiveLanguageTag()
         executor.execute {
-            val result = apiClient.sendMessage(key, snapshot, personaId)
+            val result = apiClient.sendMessage(key, snapshot, personaId, activeLang)
             runOnUiThread {
                 setLoading(false)
                 val replyText = when (result) {
@@ -333,6 +346,16 @@ class MainActivity : AppCompatActivity() {
                 addAndSaveMessage(aiMsg)
             }
         }
+    }
+
+    private fun getActiveLanguageTag(): String {
+        val locales = AppCompatDelegate.getApplicationLocales()
+        if (!locales.isEmpty) {
+            val tag = locales.toLanguageTags()
+            if (tag.startsWith("en")) return "en"
+            if (tag.startsWith("ms")) return "ms"
+        }
+        return prefs.appLanguage
     }
 
     private fun addAndSaveMessage(msg: ChatMessage) {

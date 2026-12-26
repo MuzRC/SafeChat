@@ -289,7 +289,7 @@
             </LinearLayout>
         </LinearLayout>
 
-        <!-- Kad 3: Tema & Keselamatan PIN -->
+        <!-- Kad 3: Tetapan Umum (Bahasa Aplikasi, Tema & PIN) -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -307,11 +307,50 @@
                 android:textSize="17sp"
                 android:textStyle="bold" />
 
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:text="@string/parent_lang_label"
+                android:textColor="@color/dark_text_secondary"
+                android:textSize="13sp" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:orientation="horizontal">
+
+                <Button
+                    android:id="@+id/btnLangMs"
+                    android:layout_width="0dp"
+                    android:layout_height="44dp"
+                    android:layout_weight="1"
+                    android:background="@drawable/bg_button_accent"
+                    android:text="@string/btn_lang_ms"
+                    android:textAllCaps="false"
+                    android:textColor="@color/white"
+                    android:textSize="14sp"
+                    android:textStyle="bold" />
+
+                <Button
+                    android:id="@+id/btnLangEn"
+                    android:layout_width="0dp"
+                    android:layout_height="44dp"
+                    android:layout_marginStart="8dp"
+                    android:layout_weight="1"
+                    android:background="@drawable/bg_chip_dark"
+                    android:text="@string/btn_lang_en"
+                    android:textAllCaps="false"
+                    android:textColor="@color/dark_text_primary"
+                    android:textSize="14sp" />
+            </LinearLayout>
+
             <Switch
                 android:id="@+id/switchDarkTheme"
                 android:layout_width="match_parent"
                 android:layout_height="48dp"
-                android:layout_marginTop="6dp"
+                android:layout_marginTop="10dp"
                 android:text="@string/switch_dark_theme"
                 android:textColor="@color/dark_text_primary"
                 android:textSize="15sp" />

@@ -3,6 +3,7 @@ package com.muzrc.safechat.updater
 import android.content.Context
 import android.content.pm.PackageManager
 import android.os.Build
+import com.muzrc.safechat.R
 import org.json.JSONObject
 import java.io.BufferedReader
 import java.io.File
@@ -72,7 +73,7 @@ object UpdateManager {
             val code = conn.responseCode
             if (code !in 200..299) {
                 conn.disconnect()
-                return UpdateCheckResult.Error("Gagal semak versi (HTTP $code).")
+                return UpdateCheckResult.Error(context.getString(R.string.updater_err_http, code))
             }
             val body = BufferedReader(InputStreamReader(conn.inputStream, Charsets.UTF_8)).use {
                 it.readText()
@@ -94,7 +95,7 @@ object UpdateManager {
                 UpdateCheckResult.UpToDate(currentName)
             }
         } catch (_: Exception) {
-            UpdateCheckResult.Error("Tidak dapat sambung ke pelayan kemas kini.")
+            UpdateCheckResult.Error(context.getString(R.string.updater_err_network))
         }
     }
 }

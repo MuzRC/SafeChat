@@ -39,7 +39,12 @@ class ApkDownloadService : Service() {
         val action = intent?.action ?: return START_NOT_STICKY
         if (action == ACTION_CANCEL) {
             isCancelled.set(true)
-            sendProgressBroadcast(STATUS_CANCELLED, 0, "Muat turun dibatalkan.", null)
+            sendProgressBroadcast(
+                STATUS_CANCELLED,
+                0,
+                getString(R.string.updater_status_cancelled),
+                null
+            )
             releaseLocks()
             stopForeground(STOP_FOREGROUND_REMOVE)
             stopSelf()
@@ -52,7 +57,7 @@ class ApkDownloadService : Service() {
             isCancelled.set(false)
             isDownloading = true
 
-            val notif = buildNotification("Memuat turun SafeChat v$version...", 0)
+            val notif = buildNotification(getString(R.string.updater_notif_downloading, version), 0)
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
                 startForeground(
                     NOTIF_ID,
@@ -92,7 +97,7 @@ class ApkDownloadService : Service() {
                 if (code in 300..399) {
                     val location = conn.getHeaderField("Location")
                     conn.disconnect()
-                    if (location.isNullOrBlank()) throw Exception("Redirect kosong")
+                    if (location.isNullOrBlank()) throw Exception("Empty redirect")
                     currentUrl = location
                     redirects++
                 } else {
@@ -101,7 +106,7 @@ class ApkDownloadService : Service() {
             }
 
             if (conn == null || conn.responseCode !in 200..299) {
-                throw Exception("Gagal muat turun")
+                throw Exception("Download failed")
             }
 
             val totalBytes = conn.contentLengthLong
@@ -127,8 +132,16 @@ class ApkDownloadService : Service() {
                             val pct = if (totalBytes > 0L) {
                                 ((downloaded * 100L) / totalBytes).toInt().coerceIn(0, 100)
                             } else 0
-                            updateNotification("Memuat turun SafeChat v$version ($pct%)", pct)
-                            sendProgressBroadcast(STATUS_PROGRESS, pct, "Memuat turun... $pct%", null)
+                            updateNotification(
+                                getString(R.string.updater_notif_progress, version, pct),
+                                pct
+                            )
+                            sendProgressBroadcast(
+                                STATUS_PROGRESS,
+                                pct,
+                                getString(R.string.updater_status_progress, pct),
+                                null
+                            )
                         }
                     }
                     output.flush()
@@ -143,14 +156,24 @@ class ApkDownloadService : Service() {
             }
 
             UpdateManager.clearOldApks(this, keepFileName = finalFile.name)
-            updateNotification("Muat turun selesai. Sedia dipasang.", 100)
-            sendProgressBroadcast(STATUS_DONE, 100, "Muat turun selesai.", finalFile.absolutePath)
+            updateNotification(getString(R.string.updater_notif_done), 100)
+            sendProgressBroadcast(
+                STATUS_DONE,
+                100,
+                getString(R.string.updater_status_done),
+                finalFile.absolutePath
+            )
 
             // Auto-install satu kali secara tidak menyekat
             ApkInstaller.tryAutoInstallOnce(this, finalFile)
         } catch (_: Exception) {
             if (tempFile.exists()) tempFile.delete()
-            sendProgressBroadcast(STATUS_ERROR, 0, "Muat turun gagal. Cuba lagi nanti.", null)
+            sendProgressBroadcast(
+                STATUS_ERROR,
+                0,
+                getString(R.string.updater_status_error),
+                null
+            )
         } finally {
             isDownloading = false
             releaseLocks()
@@ -194,7 +217,7 @@ class ApkDownloadService : Service() {
             val nm = getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
             val ch = NotificationChannel(
                 CHANNEL_ID,
-                "Kemas Kini SafeChat",
+                getString(R.string.updater_channel_name),
                 NotificationManager.IMPORTANCE_LOW
             )
             nm.createNotificationChannel(ch)
@@ -204,7 +227,7 @@ class ApkDownloadService : Service() {
     private fun buildNotification(text: String, progress: Int): Notification {
         return NotificationCompat.Builder(this, CHANNEL_ID)
             .setSmallIcon(R.mipmap.ic_launcher)
-            .setContentTitle("SafeChat")
+            .setContentTitle(getString(R.string.app_name))
             .setContentText(text)
             .setOngoing(true)
             .setProgress(100, progress, progress == 0)

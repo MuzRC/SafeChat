@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">SafeChat</string>
+    <string name="btn_new_chat">New Chat</string>
+    <string name="hint_input">Ask a question here...</string>
+    <string name="btn_send">Send</string>
+    <string name="status_thinking">Thinking...</string>
+    <string name="empty_greeting">Hi! Let\'s learn together. Pick a question or type your own below.</string>
+    <string name="chip_science">Fun science fact</string>
+    <string name="chip_math">Give me a times table quiz</string>
+    <string name="chip_story">Short animal story</string>
+    <string name="msg_no_api_key">Please ask a parent to enter the API Key in settings first.</string>
+    <string name="msg_network_error">Oops, the internet is taking a quick break. Please try again later!</string>
+    <string name="msg_blocked_pii">Hey, let\'s not share personal info like phone numbers, addresses, or school names here. Let\'s talk about science or animal stories instead!</string>
+    <string name="msg_blocked_safety">Sorry, this topic is not suitable for us to discuss. Let\'s ask about science or animal stories instead!</string>
+
+    <string name="sidebar_title">Choose AI Character</string>
+    <string name="persona_cikgu_label">Cheerful Teacher</string>
+    <string name="persona_cikgu_sub">Science, Math &amp; Spelling</string>
+    <string name="persona_cerita_label">Story Buddy</string>
+    <string name="persona_cerita_sub">Animal Stories &amp; Riddles</string>
+    <string name="persona_english_label">English Tutor</string>
+    <string name="persona_english_sub">Practice English</string>
+    <string name="persona_adab_label">Good Manners Coach</string>
+    <string name="persona_adab_sub">Manners &amp; Moral Stories</string>
+    <string name="mode_active_label">Active mode: %1$s</string>
+    <string name="persona_info_footer">Focus: %1$s</string>
+    <string name="persona_changed_toast">Character switched to %1$s</string>
+
+    <string name="btn_cancel">Cancel</string>
+    <string name="btn_ok">OK</string>
+    <string name="btn_back">Back</string>
+
+    <string name="pin_title_setup">Create Parent PIN</string>
+    <string name="pin_subtitle_setup">Enter a 4 to 6 digit PIN to lock the Parent Panel.</string>
+    <string name="pin_title_enter">Enter Parent PIN</string>
+    <string name="pin_subtitle_enter">Access is restricted to parents only.</string>
+    <string name="pin_hint">PIN (4-6 digits)</string>
+    <string name="pin_hint_confirm">Confirm PIN</string>
+    <string name="pin_err_format">PIN must be 4 to 6 digits.</string>
+    <string name="pin_err_mismatch">Confirmation PIN does not match.</string>
+    <string name="pin_err_wrong">Incorrect PIN. Please try again.</string>
+    <string name="pin_err_locked">Too many attempts. Please wait %1$d seconds.</string>
+    <string name="pin_changed_toast">Parent PIN updated successfully.</string>
+
+    <string name="parent_title">Parent Panel</string>
+    <string name="updater_title">App Updates</string>
+    <string name="updater_status_idle">Tap Check for Updates to look for a new version.</string>
+    <string name="updater_current_ver">Current version: v%1$s (Build %2$d)</string>
+    <string name="updater_checking">Checking for updates on GitHub...</string>
+    <string name="updater_available">New version available: v%1$s</string>
+    <string name="updater_uptodate">You are already on the latest version (v%1$s).</string>
+    <string name="updater_err_http">Failed to check version (HTTP %1$d).</string>
+    <string name="updater_err_network">Unable to connect to the update server.</string>
+    <string name="updater_channel_name">SafeChat Updates</string>
+    <string name="updater_notif_downloading">Downloading SafeChat v%1$s...</string>
+    <string name="updater_notif_progress">Downloading SafeChat v%1$s (%2$d%%)</string>
+    <string name="updater_status_progress">Downloading... %1$d%%</string>
+    <string name="updater_notif_done">Download complete. Ready to install.</string>
+    <string name="updater_status_done">Download complete.</string>
+    <string name="updater_status_error">Download failed. Please try again later.</string>
+    <string name="updater_status_cancelled">Download cancelled.</string>
+    <string name="btn_check_update">Check for Updates</string>
+    <string name="btn_download_update">Download</string>
+    <string name="btn_cancel_download">Cancel Download</string>
+    <string name="btn_install_saved">Install Saved APK</string>
+    <string name="btn_install_saved_name">Install %1$s</string>
+
+    <string name="parent_api_title">Gemini API Key (BYOK)</string>
+    <string name="parent_api_hint">Paste API Key here (AIza...)</string>
+    <string name="parent_api_status_set">Status: API Key saved (AES-256-GCM encrypted).</string>
+    <string name="parent_api_status_empty">Status: Not set. Enter an API Key to enable chat.</string>
+    <string name="btn_save_api">Save API Key</string>
+    <string name="btn_clear_api">Clear</string>
+    <string name="parent_api_empty_toast">Please enter an API Key first.</string>
+    <string name="parent_api_saved_toast">API Key saved securely.</string>
+    <string name="parent_api_cleared_toast">API Key cleared.</string>
+
+    <string name="parent_filter_title">Local Filter &amp; Sensitive Info</string>
+    <string name="parent_filter_status_set">Status: Custom list active (%1$d chars, encrypted).</string>
+    <string name="parent_filter_status_empty">Status: Default filter only. Type sensitive info below or import .json/.txt.</string>
+    <string name="parent_filter_hint">Type sensitive info to block (one per line or comma-separated):\nExample:\nchild\'s full name\nschool name\nhome address</string>
+    <string name="btn_save_filter">Save Filter List</string>
+    <string name="btn_import_filter">Import (.json/.txt)</string>
+    <string name="btn_export_filter">Export (.json)</string>
+    <string name="parent_filter_saved_toast">Filter list saved (encrypted).</string>
+    <string name="parent_filter_cleared_toast">Custom filter list cleared.</string>
+    <string name="parent_filter_empty_toast">Selected file is empty.</string>
+    <string name="parent_filter_imported_toast">Filter list imported successfully.</string>
+    <string name="parent_filter_exported_toast">Filter list exported successfully.</string>
+    <string name="parent_filter_error_toast">Failed to read or write file.</string>
+
+    <string name="parent_general_title">General Settings</string>
+    <string name="parent_lang_label">App Language</string>
+    <string name="btn_lang_ms">Bahasa Melayu</string>
+    <string name="btn_lang_en">English</string>
+    <string name="lang_changed_toast">App language switched to %1$s</string>
+    <string name="switch_dark_theme">Dark Theme (Dark Midnight)</string>
+    <string name="btn_change_pin">Change Parent PIN</string>
+</resources>
