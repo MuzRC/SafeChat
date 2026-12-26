@@ -34,13 +34,15 @@ Package Name  : com.muzrc.safechat
   * Penjanaan nota keluaran Bahasa Melayu automatik melalui Gemini 3.5 Flash Lite.
   * Build unsigned APK dengan R8 (isMinifyEnabled=true, isShrinkResources=true), kemudian zipalign + apksigner pada Langkah 7.
   * Penerbitan GitHub Release automatik & kemaskini version.json ke repo ([skip ci]).
+- Enjin AI & Keselamatan Perbualan:
+  * Model: gemini-3.5-flash-lite dengan safetySettings BLOCK_LOW_AND_ABOVE untuk semua 4 kategori.
+  * System Instruction (DWI-BAHASA AUTO): Menyokong Bahasa Melayu dan Bahasa Inggeris secara automatik mengikut bahasa soalan pengguna, anti-jailbreak, dan anti-PII.
+  * Tapisan Local (SafetyFilter.kt): Regex PII, frasa PII, kata kunci keselamatan Bahasa Melayu & Bahasa Inggeris, serta sokongan senarai tersuai ibu bapa (.json berstruktur & sandaran .txt).
 - In-App Updater (FASA 3 - AKTIF & DISAHKAN):
   * Butang manual "Semak Kemaskini", "Muat Turun" / "Batal Muat Turun", dan "Pasang APK Tersimpan" terletak di bahagian atas Panel Ibu Bapa (ParentActivity.kt).
-  * Merujuk version.json rasmi dari GitHub MuzRC/SafeChat menggunakan org.json.JSONObject.
-  * ApkDownloadService.kt menjalankan muat turun berterusan di Foreground Service (dataSync) bersama PARTIAL_WAKE_LOCK dan WifiLock walaupun skrin dimatikan (screen off), menyokong redirect GitHub Releases, bar kemajuan langsung, dan pembersihan APK lama automatik.
-  * ApkInstaller.kt melaksana auto-install satu kali (tryAutoInstallOnce) secara tidak menyekat melalui FileProvider selepas muat turun selesai, lengkap dengan semakan izin canRequestPackageInstalls() serta bendera anti-gandaan untuk mengelakkan aplikasi membeku (install freeze).
+  * ApkDownloadService.kt (ForegroundService dataSync + WakeLock/WifiLock) & ApkInstaller.kt (auto-install satu kali anti-freeze melalui FileProvider).
 - Pengoptimuman R8 (FASA 3 - AKTIF):
-  * isMinifyEnabled = true dan isShrinkResources = true diaktifkan pada build release dalam app/build.gradle.kts bersama app/proguard-rules.pro.
+  * isMinifyEnabled = true dan isShrinkResources = true.
 
 ------------------------------------------------------------
 2. REKOD KERJA (SUDAH / SEDANG / PERANCANGAN)
@@ -48,24 +50,25 @@ Package Name  : com.muzrc.safechat
 [SUDAH DILAKSANAKAN]
 - FASA 1 (SafeChat_Fasa1.zip): Rangka projek Gradle, AndroidManifest, enkripsi AES-256-GCM, SafetyFilter, GeminiApiClient, ChatAdapter, dan MainActivity.
 - FASA 2 (SafeChat_Fasa2.zip): Naik taraf .github/workflows/build-apk.yml mengikut templat MTKLauncher + Panel Ibu Bapa ber-PIN penuh.
-- FIX SIGNING (SafeChat_Fix_Signing.zip): Pembuangan blok signingConfigs lama dalam app/build.gradle.kts supaya selari dengan apksigner di GitHub Actions.
+- FIX SIGNING (SafeChat_Fix_Signing.zip): Pembuangan blok signingConfigs lama dalam app/build.gradle.kts.
 - FASA 3 (SafeChat_Fasa3.zip): Sistem In-App Updater lengkap + pengaktifan penuh pengoptimuman R8.
-- FASA 4 (DIJANA DALAM SafeChat_Fasa4.zip): Penyediaan templat fail penapis local berstruktur (safechat_penapis_templat.json) dan senarai semak ujian lapangan lengkap (SENARAI_SEMAK_FASA4.txt) untuk Realme 9i, tablet ZMX XT30J, serta integrasi whitelist MTKLauncher.
+- FASA 4 (SafeChat_Fasa4.zip): Templat penapis JSON & senarai semak ujian lapangan.
+- KEMASKINI DWI-BAHASA (DIJANA DALAM SafeChat_Dwibahasa.zip): Mengemaskini KidPromptConfig.kt supaya SafeChat boleh membalas secara automatik dalam Bahasa Melayu atau Bahasa Inggeris mengikut bahasa soalan anak.
 
 [SEDANG DILAKSANAKAN]
-- Ujian lapangan penuh di telefon Realme 9i (BYOK, tapisan PII local, tapisan keselamatan, import/export .json, dan In-App Updater) -> pasang di tablet ZMX XT30J -> whitelist com.muzrc.safechat dalam MTKLauncher.
+- Ekstrak SafeChat_Dwibahasa.zip di Termux dan push ke GitHub MuzRC/SafeChat, kemudian teruskan ujian lapangan di Realme 9i & tablet ZMX XT30J.
 
 [DALAM PERANCANGAN]
 - Pemantauan kestabilan penggunaan harian oleh anak & kemaskini senarai hitam .json mengikut keperluan.
 
 ------------------------------------------------------------
-3. REKOD PERUBAHAN STRUKTUR FAIL (FASA 4)
+3. REKOD PERUBAHAN STRUKTUR FAIL (KEMASKINI DWI-BAHASA)
 ------------------------------------------------------------
 [DITAMBAH]
-- safechat_penapis_templat.json
-- SENARAI_SEMAK_FASA4.txt
+- Tiada
 
 [DIUBAH]
+- app/src/main/java/com/muzrc/safechat/safety/KidPromptConfig.kt
 - handoff.txt
 
 [DIPADAM]
