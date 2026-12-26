@@ -14,6 +14,15 @@
     <string name="msg_blocked_pii">Eh, jangan kongsi maklumat peribadi macam nombor telefon, alamat, atau nama sekolah di sini ya. Jom kita tanya pasal sains atau cerita haiwan!</string>
     <string name="msg_blocked_safety">Maaf, topik ini tidak sesuai untuk kita bincangkan. Jom kita tanya pasal sains atau cerita haiwan!</string>
 
+    <string name="sidebar_title">Pilih Karakter AI</string>
+    <string name="persona_cikgu_label">Cikgu Ceria</string>
+    <string name="persona_cerita_label">Kawan Bercerita</string>
+    <string name="persona_english_label">Tutor English</string>
+    <string name="persona_adab_label">Ustaz / Nilai Murni</string>
+    <string name="mode_active_label">Mod aktif: %1$s</string>
+    <string name="persona_info_footer">Fokus: %1$s</string>
+    <string name="persona_changed_toast">Karakter ditukar ke %1$s</string>
+
     <string name="btn_cancel">Batal</string>
     <string name="btn_ok">OK</string>
     <string name="btn_back">Kembali</string>

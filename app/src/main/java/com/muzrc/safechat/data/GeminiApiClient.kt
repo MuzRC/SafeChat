@@ -18,7 +18,11 @@ sealed class GeminiResult {
 
 class GeminiApiClient {
 
-    fun sendMessage(apiKey: String, history: List<ChatMessage>): GeminiResult {
+    fun sendMessage(
+        apiKey: String,
+        history: List<ChatMessage>,
+        personaId: String = "cikgu"
+    ): GeminiResult {
         if (apiKey.isBlank()) return GeminiResult.Error
 
         return try {
@@ -33,7 +37,7 @@ class GeminiApiClient {
                 setRequestProperty("Content-Type", "application/json; charset=UTF-8")
             }
 
-            val payload = buildPayload(history)
+            val payload = buildPayload(history, personaId)
             OutputStreamWriter(conn.outputStream, Charsets.UTF_8).use { writer ->
                 writer.write(payload.toString())
                 writer.flush()
@@ -54,9 +58,14 @@ class GeminiApiClient {
         }
     }
 
-    private fun buildPayload(history: List<ChatMessage>): JSONObject {
+    private fun buildPayload(history: List<ChatMessage>, personaId: String): JSONObject {
         val sysObj = JSONObject().apply {
-            put("parts", JSONArray().put(JSONObject().put("text", KidPromptConfig.SYSTEM_INSTRUCTION)))
+            put(
+                "parts",
+                JSONArray().put(
+                    JSONObject().put("text", KidPromptConfig.buildSystemInstruction(personaId))
+                )
+            )
         }
 
         val contentsArr = JSONArray()

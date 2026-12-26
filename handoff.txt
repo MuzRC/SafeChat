@@ -34,15 +34,19 @@ Package Name  : com.muzrc.safechat
   * Penjanaan nota keluaran Bahasa Melayu automatik melalui Gemini 3.5 Flash Lite.
   * Build unsigned APK dengan R8 (isMinifyEnabled=true, isShrinkResources=true), kemudian zipalign + apksigner pada Langkah 7.
   * Penerbitan GitHub Release automatik & kemaskini version.json ke repo ([skip ci]).
+- Sidebar Karakter AI (KEMASKINI TERKINI):
+  * Pada tablet (sw600dp / skrin luas seperti ZMX XT30J), sidebar terbuka secara lalai di sebelah kiri dan boleh disorok/dibuka semula dengan butang ☰.
+  * Pada telefon (Realme 9i), sidebar tertutup secara lalai dan dibuka dengan butang ☰.
+  * 4 karakter pratetap: Cikgu Ceria (Lalai), Kawan Bercerita, Tutor English, dan Ustaz / Nilai Murni.
+  * Peraturan keselamatan teras (anti-PII, anti-jailbreak, tolak topik bahaya, BLOCK_LOW_AND_ABOVE) kekal dikunci dalam KidPromptConfig.buildSystemInstruction().
 - Enjin AI & Keselamatan Perbualan:
   * Model: gemini-3.5-flash-lite dengan safetySettings BLOCK_LOW_AND_ABOVE untuk semua 4 kategori.
-  * System Instruction (DWI-BAHASA AUTO): Menyokong Bahasa Melayu dan Bahasa Inggeris secara automatik mengikut bahasa soalan pengguna, anti-jailbreak, dan anti-PII.
-  * Tapisan Local (SafetyFilter.kt): Regex PII, frasa PII, kata kunci keselamatan Bahasa Melayu & Bahasa Inggeris, serta sokongan senarai tersuai ibu bapa (.json berstruktur & teks baris/koma).
-- Panel Ibu Bapa (KEMASKINI TERKINI):
-  * Kad Log Sejarah Perbualan telah dibuang (semakan dibuat terus di skrin utama).
-  * Kad Penapis Local & Info Sensitif kini mempunyai kotak input terus (etCustomFilter) + butang Simpan Senarai Penapis, di samping butang Import (.json/.txt) dan Export (.json).
+  * Dwi-bahasa automatik (BM & BI).
+  * Tapisan Local (SafetyFilter.kt): Regex PII, frasa PII, kata kunci keselamatan BM & BI, serta senarai tersuai ibu bapa (.json berstruktur & teks baris/koma).
+- Panel Ibu Bapa:
+  * Kad Log Sejarah Perbualan dibuang; Kad Penapis Local & Info Sensitif mempunyai kotak input terus (etCustomFilter + btnSaveFilter) serta Import/Export (.json/.txt).
 - In-App Updater (FASA 3 - AKTIF & DISAHKAN):
-  * Butang manual "Semak Kemaskini", "Muat Turun" / "Batal Muat Turun", dan "Pasang APK Tersimpan" terletak di bahagian atas Panel Ibu Bapa (ParentActivity.kt).
+  * Butang manual "Semak Kemaskini", "Muat Turun" / "Batal Muat Turun", dan "Pasang APK Tersimpan".
   * ApkDownloadService.kt (ForegroundService dataSync + WakeLock/WifiLock) & ApkInstaller.kt (auto-install satu kali anti-freeze melalui FileProvider).
 - Pengoptimuman R8 (FASA 3 - AKTIF):
   * isMinifyEnabled = true dan isShrinkResources = true.
@@ -52,28 +56,32 @@ Package Name  : com.muzrc.safechat
 ------------------------------------------------------------
 [SUDAH DILAKSANAKAN]
 - FASA 1 (SafeChat_Fasa1.zip): Rangka projek Gradle, AndroidManifest, enkripsi AES-256-GCM, SafetyFilter, GeminiApiClient, ChatAdapter, dan MainActivity.
-- FASA 2 (SafeChat_Fasa2.zip): Naik taraf .github/workflows/build-apk.yml mengikut templat MTKLauncher + Panel Ibu Bapa ber-PIN penuh.
-- FIX SIGNING (SafeChat_Fix_Signing.zip): Pembuangan blok signingConfigs lama dalam app/build.gradle.kts.
-- FASA 3 (SafeChat_Fasa3.zip): Sistem In-App Updater lengkap + pengaktifan penuh pengoptimuman R8.
+- FASA 2 (SafeChat_Fasa2.zip): Naik taraf build-apk.yml + Panel Ibu Bapa ber-PIN penuh.
+- FIX SIGNING (SafeChat_Fix_Signing.zip): Pembuangan blok signingConfigs lama.
+- FASA 3 (SafeChat_Fasa3.zip): Sistem In-App Updater lengkap + pengaktifan R8.
 - FASA 4 (SafeChat_Fasa4.zip): Templat penapis JSON & senarai semak ujian lapangan.
 - KEMASKINI DWI-BAHASA (SafeChat_Dwibahasa.zip): KidPromptConfig.kt mod dwi-bahasa automatik (BM & BI).
-- KEMASKINI PANEL IBU BAPA (DIJANA DALAM SafeChat_Panel_Kemaskini.zip): Membuang Kad Log Sejarah Perbualan dari Panel Ibu Bapa dan menambah kotak input terus info sensitif (etCustomFilter + btnSaveFilter) dalam Kad Penapis Local & Info Sensitif.
+- KEMASKINI PANEL IBU BAPA (SafeChat_Panel_Kemaskini.zip): Buang Kad Log Sejarah Perbualan & tambah kotak input terus info sensitif.
+- KEMASKINI SIDEBAR KARAKTER AI (DIJANA DALAM SafeChat_Sidebar.zip): Menambah sidebar responsif (default buka di tablet, tutup di telefon) pada paparan utama dengan 4 pilihan karakter AI (Cikgu Ceria, Kawan Bercerita, Tutor English, Ustaz / Nilai Murni) yang menyimpan pilihan dalam ChatPrefs dan menghantar personaId ke GeminiApiClient sambil mengekalkan semua peraturan keselamatan wajib.
 
 [SEDANG DILAKSANAKAN]
-- Ekstrak SafeChat_Panel_Kemaskini.zip di Termux dan push ke GitHub MuzRC/SafeChat, kemudian uji di Realme 9i & tablet ZMX XT30J.
+- Ekstrak SafeChat_Sidebar.zip di Termux dan push ke GitHub MuzRC/SafeChat, kemudian uji di Realme 9i & tablet ZMX XT30J.
 
 [DALAM PERANCANGAN]
 - Pemantauan kestabilan penggunaan harian oleh anak & kemaskini senarai hitam .json mengikut keperluan.
 
 ------------------------------------------------------------
-3. REKOD PERUBAHAN STRUKTUR FAIL (KEMASKINI PANEL IBU BAPA)
+3. REKOD PERUBAHAN STRUKTUR FAIL (KEMASKINI SIDEBAR)
 ------------------------------------------------------------
 [DITAMBAH]
 - Tiada
 
 [DIUBAH]
-- app/src/main/res/layout/activity_parent.xml
-- app/src/main/java/com/muzrc/safechat/ParentActivity.kt
+- app/src/main/java/com/muzrc/safechat/data/ChatPrefs.kt
+- app/src/main/java/com/muzrc/safechat/safety/KidPromptConfig.kt
+- app/src/main/java/com/muzrc/safechat/data/GeminiApiClient.kt
+- app/src/main/res/layout/activity_main.xml
+- app/src/main/java/com/muzrc/safechat/MainActivity.kt
 - app/src/main/res/values/strings.xml
 - handoff.txt
 

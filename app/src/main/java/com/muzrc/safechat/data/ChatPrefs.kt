@@ -29,6 +29,10 @@ class ChatPrefs(context: Context) {
         get() = prefs.getString(KEY_SESSION_ID, "") ?: ""
         set(value) = prefs.edit().putString(KEY_SESSION_ID, value).apply()
 
+    var selectedPersonaId: String
+        get() = prefs.getString(KEY_PERSONA_ID, "cikgu") ?: "cikgu"
+        set(value) = prefs.edit().putString(KEY_PERSONA_ID, value).apply()
+
     var customFilterJson: String
         get() {
             val raw = prefs.getString(KEY_CUSTOM_FILTER_JSON, "") ?: ""
@@ -76,6 +80,7 @@ class ChatPrefs(context: Context) {
         private const val KEY_API_KEY = "enc_api_key"
         private const val KEY_DARK_THEME = "is_dark_theme"
         private const val KEY_SESSION_ID = "current_session_id"
+        private const val KEY_PERSONA_ID = "selected_persona_id"
         private const val KEY_CUSTOM_FILTER_JSON = "enc_custom_filter_json"
         private const val KEY_HISTORY_LOGS = "enc_history_logs"
         private const val KEY_PIN_HASH = "pin_hash"

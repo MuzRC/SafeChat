@@ -9,6 +9,7 @@ import android.widget.Button
 import android.widget.EditText
 import android.widget.LinearLayout
 import android.widget.TextView
+import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.ContextCompat
 import androidx.recyclerview.widget.LinearLayoutManager
@@ -19,6 +20,7 @@ import com.muzrc.safechat.data.GeminiApiClient
 import com.muzrc.safechat.data.GeminiResult
 import com.muzrc.safechat.model.ChatMessage
 import com.muzrc.safechat.safety.FilterResult
+import com.muzrc.safechat.safety.KidPromptConfig
 import com.muzrc.safechat.safety.SafetyFilter
 import com.muzrc.safechat.ui.ChatAdapter
 import com.muzrc.safechat.ui.PinGateDialog
@@ -34,9 +36,20 @@ class MainActivity : AppCompatActivity() {
     private val executor = Executors.newSingleThreadExecutor()
 
     private lateinit var rootContainer: LinearLayout
+    private lateinit var sidebarContainer: LinearLayout
+    private lateinit var sidebarDivider: View
+    private lateinit var tvSidebarHeader: TextView
+    private lateinit var btnPersonaCikgu: TextView
+    private lateinit var btnPersonaCerita: TextView
+    private lateinit var btnPersonaEnglish: TextView
+    private lateinit var btnPersonaAdab: TextView
+    private lateinit var tvActivePersonaInfo: TextView
+
     private lateinit var topBar: LinearLayout
+    private lateinit var btnToggleSidebar: TextView
     private lateinit var inputBar: LinearLayout
     private lateinit var tvTitle: TextView
+    private lateinit var tvSubtitleMode: TextView
     private lateinit var btnNewChat: Button
     private lateinit var rvChat: RecyclerView
     private lateinit var emptyStateLayout: LinearLayout
@@ -51,6 +64,7 @@ class MainActivity : AppCompatActivity() {
     private lateinit var adapter: ChatAdapter
     private var currentSessionId: String = ""
     private val currentMessages = mutableListOf<ChatMessage>()
+    private var isSidebarOpen: Boolean = true
 
     private var titleTapCount = 0
     private var firstTapTime = 0L
@@ -63,10 +77,16 @@ class MainActivity : AppCompatActivity() {
         historyManager = ChatHistoryManager(prefs)
         safetyFilter = SafetyFilter(prefs)
 
+        // Lalai: terbuka di tablet (sw600dp), tertutup di telefon kecil
+        val isTablet = resources.configuration.smallestScreenWidthDp >= 600
+        isSidebarOpen = isTablet
+
         bindViews()
         setupRecyclerView()
         setupListeners()
+        updateSidebarVisibility()
         applyTheme(prefs.isDarkTheme)
+        updatePersonaUi()
 
         currentSessionId = historyManager.getOrCreateCurrentSessionId()
         loadSessionMessages()
@@ -75,13 +95,25 @@ class MainActivity : AppCompatActivity() {
     override fun onResume() {
         super.onResume()
         applyTheme(prefs.isDarkTheme)
+        updatePersonaUi()
     }
 
     private fun bindViews() {
         rootContainer = findViewById(R.id.rootContainer)
+        sidebarContainer = findViewById(R.id.sidebarContainer)
+        sidebarDivider = findViewById(R.id.sidebarDivider)
+        tvSidebarHeader = findViewById(R.id.tvSidebarHeader)
+        btnPersonaCikgu = findViewById(R.id.btnPersonaCikgu)
+        btnPersonaCerita = findViewById(R.id.btnPersonaCerita)
+        btnPersonaEnglish = findViewById(R.id.btnPersonaEnglish)
+        btnPersonaAdab = findViewById(R.id.btnPersonaAdab)
+        tvActivePersonaInfo = findViewById(R.id.tvActivePersonaInfo)
+
         topBar = findViewById(R.id.topBar)
+        btnToggleSidebar = findViewById(R.id.btnToggleSidebar)
         inputBar = findViewById(R.id.inputBar)
         tvTitle = findViewById(R.id.tvTitle)
+        tvSubtitleMode = findViewById(R.id.tvSubtitleMode)
         btnNewChat = findViewById(R.id.btnNewChat)
         rvChat = findViewById(R.id.rvChat)
         emptyStateLayout = findViewById(R.id.emptyStateLayout)
@@ -103,6 +135,16 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun setupListeners() {
+        btnToggleSidebar.setOnClickListener {
+            isSidebarOpen = !isSidebarOpen
+            updateSidebarVisibility()
+        }
+
+        btnPersonaCikgu.setOnClickListener { selectPersona("cikgu") }
+        btnPersonaCerita.setOnClickListener { selectPersona("cerita") }
+        btnPersonaEnglish.setOnClickListener { selectPersona("english") }
+        btnPersonaAdab.setOnClickListener { selectPersona("adab") }
+
         // Pintu rahsia Ibu Bapa: ketuk tajuk 5 kali dalam 3 saat (tanpa petunjuk teks)
         tvTitle.setOnClickListener {
             val now = SystemClock.elapsedRealtime()
@@ -145,6 +187,60 @@ class MainActivity : AppCompatActivity() {
                 true
             } else {
                 false
+            }
+        }
+    }
+
+    private fun selectPersona(personaId: String) {
+        prefs.selectedPersonaId = personaId
+        updatePersonaUi()
+        val persona = KidPromptConfig.getPersonaById(personaId)
+        Toast.makeText(
+            this,
+            getString(R.string.persona_changed_toast, persona.title),
+            Toast.LENGTH_SHORT
+        ).show()
+
+        // Di telefon kecil, tutup sidebar automatik supaya ruang chat luas
+        if (resources.configuration.smallestScreenWidthDp < 600) {
+            isSidebarOpen = false
+            updateSidebarVisibility()
+        }
+    }
+
+    private fun updateSidebarVisibility() {
+        val vis = if (isSidebarOpen) View.VISIBLE else View.GONE
+        sidebarContainer.visibility = vis
+        sidebarDivider.visibility = vis
+    }
+
+    private fun updatePersonaUi() {
+        val selectedId = prefs.selectedPersonaId
+        val persona = KidPromptConfig.getPersonaById(selectedId)
+        tvSubtitleMode.text = getString(R.string.mode_active_label, persona.title)
+        tvActivePersonaInfo.text = getString(R.string.persona_info_footer, persona.subtitle)
+
+        val isDark = prefs.isDarkTheme
+        val inactiveBg = if (isDark) R.drawable.bg_chip_dark else R.drawable.bg_chip_light
+        val inactiveText = ContextCompat.getColor(
+            this,
+            if (isDark) R.color.dark_text_primary else R.color.light_text_primary
+        )
+        val activeText = ContextCompat.getColor(this, R.color.white)
+
+        val pairs = listOf(
+            "cikgu" to btnPersonaCikgu,
+            "cerita" to btnPersonaCerita,
+            "english" to btnPersonaEnglish,
+            "adab" to btnPersonaAdab
+        )
+        for ((id, view) in pairs) {
+            if (id == selectedId) {
+                view.setBackgroundResource(R.drawable.bg_button_accent)
+                view.setTextColor(activeText)
+            } else {
+                view.setBackgroundResource(inactiveBg)
+                view.setTextColor(inactiveText)
             }
         }
     }
@@ -216,8 +312,9 @@ class MainActivity : AppCompatActivity() {
 
         setLoading(true)
         val snapshot = currentMessages.toList()
+        val personaId = prefs.selectedPersonaId
         executor.execute {
-            val result = apiClient.sendMessage(key, snapshot)
+            val result = apiClient.sendMessage(key, snapshot, personaId)
             runOnUiThread {
                 setLoading(false)
                 val replyText = when (result) {
@@ -257,7 +354,11 @@ class MainActivity : AppCompatActivity() {
         val textSecondary = ContextCompat.getColor(this, if (isDark) R.color.dark_text_secondary else R.color.light_text_secondary)
 
         rootContainer.setBackgroundColor(bg)
+        sidebarContainer.setBackgroundColor(surface)
+        tvSidebarHeader.setTextColor(textPrimary)
+        tvActivePersonaInfo.setTextColor(textSecondary)
         topBar.setBackgroundColor(surface)
+        btnToggleSidebar.setTextColor(textPrimary)
         inputBar.setBackgroundColor(surface)
         tvTitle.setTextColor(textPrimary)
         tvEmptyGreeting.setTextColor(textSecondary)
@@ -273,6 +374,7 @@ class MainActivity : AppCompatActivity() {
         chipMath.setTextColor(textPrimary)
         chipStory.setTextColor(textPrimary)
 
+        updatePersonaUi()
         adapter.setTheme(isDark)
     }
 
