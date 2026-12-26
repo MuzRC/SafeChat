@@ -1,29 +1,52 @@
 package com.muzrc.safechat
 
+import android.content.BroadcastReceiver
+import android.content.Context
+import android.content.Intent
+import android.content.IntentFilter
 import android.net.Uri
+import android.os.Build
 import android.os.Bundle
+import android.view.View
 import android.widget.Button
 import android.widget.EditText
+import android.widget.ProgressBar
 import android.widget.Switch
 import android.widget.TextView
 import android.widget.Toast
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.content.ContextCompat
 import com.muzrc.safechat.data.ChatHistoryManager
 import com.muzrc.safechat.data.ChatPrefs
 import com.muzrc.safechat.ui.PinGateDialog
+import com.muzrc.safechat.updater.ApkDownloadService
+import com.muzrc.safechat.updater.ApkInstaller
+import com.muzrc.safechat.updater.UpdateCheckResult
+import com.muzrc.safechat.updater.UpdateInfo
+import com.muzrc.safechat.updater.UpdateManager
 import java.io.BufferedReader
+import java.io.File
 import java.io.InputStreamReader
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
+import java.util.concurrent.Executors
 
 class ParentActivity : AppCompatActivity() {
 
     private lateinit var prefs: ChatPrefs
     private lateinit var historyManager: ChatHistoryManager
+    private val executor = Executors.newSingleThreadExecutor()
 
     private lateinit var btnBack: Button
+    private lateinit var tvUpdateStatus: TextView
+    private lateinit var tvReleaseNotes: TextView
+    private lateinit var pbUpdate: ProgressBar
+    private lateinit var btnCheckUpdate: Button
+    private lateinit var btnDownloadUpdate: Button
+    private lateinit var btnInstallSavedApk: Button
+
     private lateinit var tvApiStatus: TextView
     private lateinit var etApiKey: EditText
     private lateinit var btnSaveApiKey: Button
@@ -35,6 +58,39 @@ class ParentActivity : AppCompatActivity() {
     private lateinit var btnChangePin: Button
     private lateinit var tvHistoryCount: TextView
     private lateinit var tvHistoryLog: TextView
+
+    private var availableUpdate: UpdateInfo? = null
+
+    private val downloadReceiver = object : BroadcastReceiver() {
+        override fun onReceive(context: Context?, intent: Intent?) {
+            if (intent?.action != ApkDownloadService.ACTION_PROGRESS) return
+            val status = intent.getStringExtra(ApkDownloadService.EXTRA_STATUS) ?: return
+            val progress = intent.getIntExtra(ApkDownloadService.EXTRA_PROGRESS, 0)
+            val msg = intent.getStringExtra(ApkDownloadService.EXTRA_MESSAGE) ?: ""
+
+            when (status) {
+                ApkDownloadService.STATUS_PROGRESS -> {
+                    pbUpdate.visibility = View.VISIBLE
+                    pbUpdate.progress = progress
+                    tvUpdateStatus.text = msg
+                    btnDownloadUpdate.visibility = View.VISIBLE
+                    btnDownloadUpdate.text = getString(R.string.btn_cancel_download)
+                }
+                ApkDownloadService.STATUS_DONE -> {
+                    pbUpdate.visibility = View.GONE
+                    tvUpdateStatus.text = msg
+                    btnDownloadUpdate.visibility = View.GONE
+                    refreshSavedApkButton()
+                }
+                ApkDownloadService.STATUS_ERROR, ApkDownloadService.STATUS_CANCELLED -> {
+                    pbUpdate.visibility = View.GONE
+                    tvUpdateStatus.text = msg
+                    btnDownloadUpdate.text = getString(R.string.btn_download_update)
+                    btnDownloadUpdate.visibility = if (availableUpdate != null) View.VISIBLE else View.GONE
+                }
+            }
+        }
+    }
 
     private val importFilterLauncher = registerForActivityResult(
         ActivityResultContracts.OpenDocument()
@@ -62,11 +118,42 @@ class ParentActivity : AppCompatActivity() {
         bindViews()
         setupListeners()
         refreshStatus()
+        refreshSavedApkButton()
         loadHistoryLog()
+    }
+
+    override fun onStart() {
+        super.onStart()
+        val filter = IntentFilter(ApkDownloadService.ACTION_PROGRESS)
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            registerReceiver(downloadReceiver, filter, Context.RECEIVER_NOT_EXPORTED)
+        } else {
+            @Suppress("UnspecifiedRegisterReceiverFlag")
+            registerReceiver(downloadReceiver, filter)
+        }
+    }
+
+    override fun onStop() {
+        super.onStop()
+        try {
+            unregisterReceiver(downloadReceiver)
+        } catch (_: Exception) {}
+    }
+
+    override fun onDestroy() {
+        super.onDestroy()
+        executor.shutdown()
     }
 
     private fun bindViews() {
         btnBack = findViewById(R.id.btnBack)
+        tvUpdateStatus = findViewById(R.id.tvUpdateStatus)
+        tvReleaseNotes = findViewById(R.id.tvReleaseNotes)
+        pbUpdate = findViewById(R.id.pbUpdate)
+        btnCheckUpdate = findViewById(R.id.btnCheckUpdate)
+        btnDownloadUpdate = findViewById(R.id.btnDownloadUpdate)
+        btnInstallSavedApk = findViewById(R.id.btnInstallSavedApk)
+
         tvApiStatus = findViewById(R.id.tvApiStatus)
         etApiKey = findViewById(R.id.etApiKey)
         btnSaveApiKey = findViewById(R.id.btnSaveApiKey)
@@ -82,6 +169,66 @@ class ParentActivity : AppCompatActivity() {
 
     private fun setupListeners() {
         btnBack.setOnClickListener { finish() }
+
+        btnCheckUpdate.setOnClickListener {
+            tvUpdateStatus.text = getString(R.string.updater_checking)
+            btnCheckUpdate.isEnabled = false
+            executor.execute {
+                val result = UpdateManager.checkForUpdate(this)
+                runOnUiThread {
+                    btnCheckUpdate.isEnabled = true
+                    when (result) {
+                        is UpdateCheckResult.UpdateAvailable -> {
+                            availableUpdate = result.info
+                            tvUpdateStatus.text = getString(R.string.updater_available, result.info.latestVersion)
+                            tvReleaseNotes.text = result.info.releaseNotes
+                            tvReleaseNotes.visibility = if (result.info.releaseNotes.isNotBlank()) View.VISIBLE else View.GONE
+                            btnDownloadUpdate.text = getString(R.string.btn_download_update)
+                            btnDownloadUpdate.visibility = View.VISIBLE
+                        }
+                        is UpdateCheckResult.UpToDate -> {
+                            availableUpdate = null
+                            tvUpdateStatus.text = getString(R.string.updater_uptodate, result.currentVersion)
+                            tvReleaseNotes.visibility = View.GONE
+                            btnDownloadUpdate.visibility = View.GONE
+                        }
+                        is UpdateCheckResult.Error -> {
+                            tvUpdateStatus.text = result.message
+                        }
+                    }
+                }
+            }
+        }
+
+        btnDownloadUpdate.setOnClickListener {
+            if (ApkDownloadService.isDownloading) {
+                val cancelIntent = Intent(this, ApkDownloadService::class.java).apply {
+                    action = ApkDownloadService.ACTION_CANCEL
+                }
+                startService(cancelIntent)
+                return@setOnClickListener
+            }
+
+            val info = availableUpdate ?: return@setOnClickListener
+            val startIntent = Intent(this, ApkDownloadService::class.java).apply {
+                action = ApkDownloadService.ACTION_START
+                putExtra(ApkDownloadService.EXTRA_URL, info.downloadUrl)
+                putExtra(ApkDownloadService.EXTRA_VERSION, info.latestVersion)
+            }
+            ContextCompat.startForegroundService(this, startIntent)
+            pbUpdate.visibility = View.VISIBLE
+            pbUpdate.progress = 0
+            btnDownloadUpdate.text = getString(R.string.btn_cancel_download)
+        }
+
+        btnInstallSavedApk.setOnClickListener {
+            val saved: File? = UpdateManager.getSavedApkFile(this)
+            if (saved != null) {
+                ApkInstaller.installApk(this, saved)
+            } else {
+                refreshSavedApkButton()
+            }
+        }
 
         btnSaveApiKey.setOnClickListener {
             val key = etApiKey.text.toString().trim()
@@ -121,7 +268,21 @@ class ParentActivity : AppCompatActivity() {
         }
     }
 
+    private fun refreshSavedApkButton() {
+        val saved = UpdateManager.getSavedApkFile(this)
+        if (saved != null) {
+            btnInstallSavedApk.visibility = View.VISIBLE
+            btnInstallSavedApk.text = getString(R.string.btn_install_saved_name, saved.name)
+        } else {
+            btnInstallSavedApk.visibility = View.GONE
+        }
+    }
+
     private fun refreshStatus() {
+        val verName = UpdateManager.getCurrentVersionName(this)
+        val verCode = UpdateManager.getCurrentVersionCode(this)
+        tvUpdateStatus.text = getString(R.string.updater_current_ver, verName, verCode)
+
         val hasKey = prefs.apiKey.isNotBlank()
         tvApiStatus.text = if (hasKey) {
             getString(R.string.parent_api_status_set)
@@ -178,7 +339,6 @@ class ParentActivity : AppCompatActivity() {
         }
         val sdf = SimpleDateFormat("dd/MM HH:mm", Locale.getDefault())
         val sb = StringBuilder()
-        // Papar 60 mesej terkini (terbaru di atas) supaya ringan di ZMX XT30J
         for (m in all.takeLast(60).reversed()) {
             val timeStr = sdf.format(Date(m.timestamp))
             val who = if (m.role == "user") "Anak" else "AI"

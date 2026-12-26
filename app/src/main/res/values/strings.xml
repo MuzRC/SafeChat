@@ -31,6 +31,18 @@
     <string name="pin_changed_toast">PIN Ibu Bapa berjaya dikemas kini.</string>
 
     <string name="parent_title">Panel Ibu Bapa</string>
+    <string name="updater_title">Kemas Kini Aplikasi</string>
+    <string name="updater_status_idle">Tekan Semak Kemaskini untuk cari versi baharu.</string>
+    <string name="updater_current_ver">Versi semasa: v%1$s (Build %2$d)</string>
+    <string name="updater_checking">Menyemak kemas kini di GitHub...</string>
+    <string name="updater_available">Versi baharu tersedia: v%1$s</string>
+    <string name="updater_uptodate">Anda sudah guna versi terkini (v%1$s).</string>
+    <string name="btn_check_update">Semak Kemaskini</string>
+    <string name="btn_download_update">Muat Turun</string>
+    <string name="btn_cancel_download">Batal Muat Turun</string>
+    <string name="btn_install_saved">Pasang APK Tersimpan</string>
+    <string name="btn_install_saved_name">Pasang %1$s</string>
+
     <string name="parent_api_title">API Key Gemini (BYOK)</string>
     <string name="parent_api_hint">Tampal API Key di sini (AIza...)</string>
     <string name="parent_api_status_set">Status: API Key telah disimpan (terenkripsi AES-256-GCM).</string>

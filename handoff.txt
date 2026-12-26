@@ -29,21 +29,18 @@ Package Name  : com.muzrc.safechat
 1. SPESIFIKASI TERAS & SENI BINA SAFECHATS
 ------------------------------------------------------------
 - Mod API Key Aplikasi: BYOK (Bring Your Own Key) — dimasukkan di Panel Ibu Bapa (disimpan terenkripsi AES-256-GCM dalam Android Keystore).
-- Aliran Kerja GitHub Actions (build-apk.yml - DISUSUN SEMULA DARI MTKLauncher):
+- Aliran Kerja GitHub Actions (build-apk.yml):
   * Pengiraan versi automatik (APP_VERSION & VERSION_CODE) berdasarkan jumlah commit.
-  * Penjanaan nota keluaran Bahasa Melayu automatik melalui Gemini 3.5 Flash Lite (jika secrets.GEMINI_API_KEY wujud, dengan sandaran log commit).
-  * Build unsigned APK dari Gradle, kemudian zipalign + apksigner dalam Langkah 7 menggunakan secrets (KEYSTORE_BASE64, KEY_ALIAS, STORE_PASSWORD, KEY_PASSWORD).
+  * Penjanaan nota keluaran Bahasa Melayu automatik melalui Gemini 3.5 Flash Lite.
+  * Build unsigned APK dengan R8 (isMinifyEnabled=true, isShrinkResources=true), kemudian zipalign + apksigner pada Langkah 7.
   * Penerbitan GitHub Release automatik & kemaskini version.json ke repo ([skip ci]).
-- Enjin AI & Keselamatan Perbualan:
-  * Model: gemini-3.5-flash-lite dengan safetySettings BLOCK_LOW_AND_ABOVE untuk semua 4 kategori.
-  * System Instruction: Bahasa Melayu sopan, mesra kanak-kanak 9 tahun, anti-jailbreak, anti-PII.
-  * Tapisan Local (SafetyFilter.kt): Regex PII (telefon Malaysia, MyKad, e-mel, nombor panjang), frasa PII, kata kunci keselamatan lalai, serta sokongan senarai tersuai ibu bapa (.json berstruktur & sandaran .txt).
-  * Enkripsi Data: SecureStore.kt menggunakan AES-256-GCM (Android Keystore).
-  * Privasi Storan: allowBackup="false", usesCleartextTraffic="false".
-- Panel Ibu Bapa (FASA 2 - AKTIF):
-  * Pintu Rahsia: Ketuk tajuk "SafeChat" 5 kali dalam 3 saat (tanpa teks petunjuk) -> Dialog PIN (PinGateDialog.kt).
-  * Keselamatan PIN: PinSecurity.kt (SHA-256 10,000 pusingan + salt 16-byte + sekatan 30 saat selepas 5 salah).
-  * Fungsi: Simpan/padam BYOK API Key, Import/Export penapis (.json/.txt) guna SAF, suis Dwi-Tema, Tukar PIN, dan semakan log sejarah perbualan (60 rekod terkini).
+- In-App Updater (FASA 3 - AKTIF & DISAHKAN):
+  * Butang manual "Semak Kemaskini", "Muat Turun" / "Batal Muat Turun", dan "Pasang APK Tersimpan" terletak di bahagian atas Panel Ibu Bapa (ParentActivity.kt).
+  * Merujuk version.json rasmi dari GitHub MuzRC/SafeChat menggunakan org.json.JSONObject.
+  * ApkDownloadService.kt menjalankan muat turun berterusan di Foreground Service (dataSync) bersama PARTIAL_WAKE_LOCK dan WifiLock walaupun skrin dimatikan (screen off), menyokong redirect GitHub Releases, bar kemajuan langsung, dan pembersihan APK lama automatik.
+  * ApkInstaller.kt melaksana auto-install satu kali (tryAutoInstallOnce) secara tidak menyekat melalui FileProvider selepas muat turun selesai, lengkap dengan semakan izin canRequestPackageInstalls() serta bendera anti-gandaan untuk mengelakkan aplikasi membeku (install freeze).
+- Pengoptimuman R8 (FASA 3 - AKTIF):
+  * isMinifyEnabled = true dan isShrinkResources = true diaktifkan pada build release dalam app/build.gradle.kts bersama app/proguard-rules.pro.
 
 ------------------------------------------------------------
 2. REKOD KERJA (SUDAH / SEDANG / PERANCANGAN)
@@ -51,23 +48,32 @@ Package Name  : com.muzrc.safechat
 [SUDAH DILAKSANAKAN]
 - FASA 1 (SafeChat_Fasa1.zip): Rangka projek Gradle, AndroidManifest, enkripsi AES-256-GCM, SafetyFilter, GeminiApiClient, ChatAdapter, dan MainActivity.
 - FASA 2 (SafeChat_Fasa2.zip): Naik taraf .github/workflows/build-apk.yml mengikut templat MTKLauncher + Panel Ibu Bapa ber-PIN penuh.
-- FIX SIGNING (SafeChat_Fix_Signing.zip): Membuang blok signingConfigs lama dalam app/build.gradle.kts yang menyebabkan ralat 'SigningConfig "release" is missing required property "storeFile"' semasa compileRelease APK; tandatangan APK kini dikendalikan sepenuhnya oleh zipalign + apksigner pada Langkah 7 build-apk.yml.
+- FIX SIGNING (SafeChat_Fix_Signing.zip): Pembuangan blok signingConfigs lama dalam app/build.gradle.kts supaya selari dengan apksigner di GitHub Actions.
+- FASA 3 (DIJANA DALAM SafeChat_Fasa3.zip): Sistem In-App Updater lengkap (UpdateModels, UpdateManager, ApkDownloadService ForegroundService dataSync + WakeLock/WifiLock, ApkInstaller auto-install satu-kali anti-freeze melalui FileProvider + file_paths.xml), kad Kemas Kini Aplikasi di Panel Ibu Bapa, serta pengaktifan penuh pengoptimuman R8 (isMinifyEnabled + isShrinkResources + proguard-rules.pro).
 
 [SEDANG DILAKSANAKAN]
-- Ekstrak SafeChat_Fix_Signing.zip di Termux dan push ke GitHub MuzRC/SafeChat untuk sahkan binaan Release APK, GitHub Release & version.json hijau.
+- Ekstrak SafeChat_Fasa3.zip di Termux dan push ke GitHub MuzRC/SafeChat untuk sahkan binaan Release APK R8 hijau.
 
 [DALAM PERANCANGAN]
-- Fasa 3: Sistem In-App Updater (auto-download skrin padam + auto-install anti-freeze) + pengoptimuman R8 release.
-- Fasa 4: Ujian lapangan di Realme 9i -> pasang di tablet ZMX XT30J -> whitelist com.muzrc.safechat dalam MTKLauncher.
+- Fasa 4: Ujian lapangan penuh di telefon Realme 9i (BYOK, tapisan PII local, tapisan keselamatan, dan In-App Updater) -> pasang di tablet ZMX XT30J -> whitelist com.muzrc.safechat dalam MTKLauncher.
 
 ------------------------------------------------------------
-3. REKOD PERUBAHAN STRUKTUR FAIL (FIX SIGNING)
+3. REKOD PERUBAHAN STRUKTUR FAIL (FASA 3)
 ------------------------------------------------------------
 [DITAMBAH]
-- Tiada
+- app/src/main/res/xml/file_paths.xml
+- app/src/main/java/com/muzrc/safechat/updater/UpdateModels.kt
+- app/src/main/java/com/muzrc/safechat/updater/UpdateManager.kt
+- app/src/main/java/com/muzrc/safechat/updater/ApkInstaller.kt
+- app/src/main/java/com/muzrc/safechat/updater/ApkDownloadService.kt
 
 [DIUBAH]
 - app/build.gradle.kts
+- app/proguard-rules.pro
+- app/src/main/AndroidManifest.xml
+- app/src/main/res/layout/activity_parent.xml
+- app/src/main/java/com/muzrc/safechat/ParentActivity.kt
+- app/src/main/res/values/strings.xml
 - handoff.txt
 
 [DIPADAM]
