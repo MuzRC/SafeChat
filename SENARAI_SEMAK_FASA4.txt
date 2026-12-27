@@ -13,21 +13,22 @@ Sasaran 2    : Tablet ZMX XT30J (Android 8.0, 2 GB RAM)
 [ ] Pasang APK Release R8 terkini dari GitHub Releases (SafeChat-v1.0.x-signed.apk).
 [ ] Buka SafeChat -> Pastikan skrin kosong muncul dengan 3 chip cadangan soalan.
 [ ] Cuba taip soalan tanpa API Key -> Pastikan mesej mesra "Minta ibu bapa masukkan tetapan API Key dahulu ya." muncul.
-[ ] Ketuk tajuk "SafeChat" 5 kali dalam 3 saat -> Pastikan dialog Cipta PIN Ibu Bapa (4-6 digit) muncul.
+[ ] Tekan lama (long press) pada butang "Sembang Baru" / "New Chat" -> Pastikan dialog Cipta PIN Ibu Bapa (4-6 digit) muncul (ketuk biasa tetap mula sembang baharu).
 [ ] Cipta PIN -> Masuk Panel Ibu Bapa -> Masukkan GEMINI_API_KEY (BYOK) -> Tekan Simpan.
-[ ] Cuba hantar soalan normal (contoh: "Fakta sains menarik") -> Pastikan jawapan Bahasa Melayu mesra budak keluar.
+[ ] Cuba hantar soalan normal (contoh: "Fakta sains menarik") -> Pastikan jawapan mesra budak keluar.
 [ ] Uji Tapisan Local PII: taip "nombor telefon saya 012-3456789" -> Pastikan disekat terus dengan amaran PII & tidak dihantar ke API.
 [ ] Uji Tapisan Local Keselamatan: taip perkataan dalam senarai hitam -> Pastikan disekat serta-merta.
-[ ] Uji Import Penapis: tekan Import (.json/.txt) dan pilih safechat_penapis_templat.json (yang telah disunting).
-[ ] Uji Sembang Baru -> Pastikan skrin bersih & rekod lama tetap kelihatan dalam Log Sejarah di Panel Ibu Bapa (tiada butang Padam).
-[ ] Uji Tukar Tema (Dark Midnight <-> Soft Day) -> Kembali ke Skrin Chat & sahkan warna bertukar.
+[ ] Uji Input Terus / Import Penapis: taip info sensitif terus dalam kotak Penapis Local & tekan Simpan, atau tekan Import (.json/.txt) dan pilih safechat_penapis_templat.json.
+[ ] Uji Sidebar Karakter AI (Cikgu Ceria, Kawan Bercerita, Tutor English, Ustaz / Nilai Murni) -> Pastikan gaya jawapan berubah mengikut pilihan.
+[ ] Uji Tukar Bahasa Aplikasi (Bahasa Melayu <-> English) & Tukar Tema (Dark Midnight <-> Soft Day) dalam Panel Ibu Bapa -> Kembali ke Skrin Chat & sahkan kedua-duanya bertukar.
 [ ] Uji Butang Semak Kemaskini dalam Panel Ibu Bapa -> Pastikan semakan version.json berjalan lancar tanpa ralat.
 
 ------------------------------------------------------------
 2. PEMASANGAN DI TABLET ZMX XT30J & INTEGRASI MTKLAUNCHER
 ------------------------------------------------------------
 [ ] Pasang SafeChat APK Release R8 pada tablet ZMX XT30J.
-[ ] Ulang langkah Cipta PIN + masukkan API Key (BYOK) + Import safechat_penapis.json yang sudah diuji dari Realme 9i.
+[ ] Sahkan Sidebar Karakter AI terbuka secara lalai di sebelah kiri skrin luas tablet.
+[ ] Tekan lama butang "Sembang Baru" -> Cipta PIN + masukkan API Key (BYOK) + masukkan/import penapis safechat_penapis.json yang sudah diuji dari Realme 9i.
 [ ] Buka Panel Admin MTKLauncher (ketuk jam 5 kali + PIN Admin).
 [ ] Cari "SafeChat" (com.muzrc.safechat) dalam senarai aplikasi dan aktifkan suis Whitelist = ON.
 [ ] Kembali ke Skrin Utama Budak MTKLauncher -> Sahkan ikon SafeChat muncul dan boleh dibuka.

@@ -2,7 +2,6 @@ package com.muzrc.safechat
 
 import android.content.Intent
 import android.os.Bundle
-import android.os.SystemClock
 import android.view.View
 import android.view.inputmethod.EditorInfo
 import android.widget.Button
@@ -67,9 +66,6 @@ class MainActivity : AppCompatActivity() {
     private var currentSessionId: String = ""
     private val currentMessages = mutableListOf<ChatMessage>()
     private var isSidebarOpen: Boolean = true
-
-    private var titleTapCount = 0
-    private var firstTapTime = 0L
 
     override fun onCreate(savedInstanceState: Bundle?) {
         prefs = ChatPrefs(this)
@@ -154,28 +150,18 @@ class MainActivity : AppCompatActivity() {
         btnPersonaEnglish.setOnClickListener { selectPersona("english") }
         btnPersonaAdab.setOnClickListener { selectPersona("adab") }
 
-        // Pintu rahsia Ibu Bapa: ketuk tajuk 5 kali dalam 3 saat (tanpa petunjuk teks)
-        tvTitle.setOnClickListener {
-            val now = SystemClock.elapsedRealtime()
-            if (now - firstTapTime > 3000L) {
-                titleTapCount = 1
-                firstTapTime = now
-            } else {
-                titleTapCount++
-            }
-            if (titleTapCount >= 5) {
-                titleTapCount = 0
-                firstTapTime = 0L
-                PinGateDialog.show(this, prefs) {
-                    startActivity(Intent(this, ParentActivity::class.java))
-                }
-            }
-        }
-
         btnNewChat.setOnClickListener {
             currentSessionId = historyManager.startNewSession()
             currentMessages.clear()
             refreshUi()
+        }
+
+        // Pintu rahsia Ibu Bapa: tekan lama pada butang Sembang Baru (tanpa petunjuk teks)
+        btnNewChat.setOnLongClickListener {
+            PinGateDialog.show(this, prefs) {
+                startActivity(Intent(this, ParentActivity::class.java))
+            }
+            true
         }
 
         chipScience.setOnClickListener { handleSend(getString(R.string.chip_science)) }

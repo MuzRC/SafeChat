@@ -29,15 +29,17 @@ Package Name  : com.muzrc.safechat
 1. SPESIFIKASI TERAS & SENI BINA SAFECHATS
 ------------------------------------------------------------
 - Mod API Key Aplikasi: BYOK (Bring Your Own Key) — dimasukkan di Panel Ibu Bapa (disimpan terenkripsi AES-256-GCM dalam Android Keystore).
+- Akses Rahsia Panel Ibu Bapa (KEMASKINI TERKINI):
+  * Dipindahkan dari ketukan 5x tajuk SafeChat ke tekan lama (long press) pada butang "Sembang Baru" / "New Chat" (btnNewChat) di bucu kanan atas.
+  * Ketuk biasa kekal memulakan sesi sembang baharu; tekan lama membuka PinGateDialog (SHA-256 PIN) untuk masuk ke ParentActivity tanpa mencetuskan sembang baharu.
 - Aliran Kerja GitHub Actions (build-apk.yml):
   * Pengiraan versi automatik (APP_VERSION & VERSION_CODE) berdasarkan jumlah commit.
   * Penjanaan nota keluaran Bahasa Melayu automatik melalui Gemini 3.5 Flash Lite.
   * Build unsigned APK dengan R8 (isMinifyEnabled=true, isShrinkResources=true), kemudian zipalign + apksigner pada Langkah 7.
   * Penerbitan GitHub Release automatik & kemaskini version.json ke repo ([skip ci]).
-- Tetapan Dwi-Bahasa Aplikasi (KEMASKINI TERKINI):
-  * Pilihan Bahasa Aplikasi (Bahasa Melayu / English) di dalam Panel Ibu Bapa (Kad Tetapan Umum) menggunakan AppCompatDelegate.setApplicationLocales() + AppLocalesMetadataHolderService (autoStoreLocales=true) supaya kekal stabil di Android 8.0 (ZMX XT30J) dan Android 13+ (Realme 9i).
-  * Sumber teks lengkap untuk BM (values/ & values-ms/) dan English (values-en/), termasuk nama & fokus karakter sidebar, dialog PIN, Panel Ibu Bapa, serta status/notifikasi In-App Updater.
-  * Bahasa aktif turut dihantar ke KidPromptConfig.buildSystemInstruction() sebagai bahasa sandaran sambil mengekalkan mod auto-bahasa mengikut soalan anak.
+- Tetapan Dwi-Bahasa Aplikasi:
+  * Pilihan Bahasa Aplikasi (Bahasa Melayu / English) di dalam Panel Ibu Bapa (Kad Tetapan Umum) menggunakan AppCompatDelegate.setApplicationLocales() + AppLocalesMetadataHolderService (autoStoreLocales=true).
+  * Sumber teks lengkap 90 kunci untuk BM (values/ & values-ms/) dan English (values-en/).
 - Sidebar Karakter AI:
   * Pada tablet (sw600dp / ZMX XT30J), sidebar terbuka secara lalai di sebelah kiri dan boleh disorok/dibuka semula dengan butang ☰.
   * Pada telefon (Realme 9i), sidebar tertutup secara lalai dan dibuka dengan butang ☰.
@@ -51,7 +53,7 @@ Package Name  : com.muzrc.safechat
   * Butang manual "Semak Kemaskini" / "Check for Updates", "Muat Turun" / "Download", "Batal Muat Turun" / "Cancel Download", dan "Pasang APK Tersimpan" / "Install Saved APK".
   * ApkDownloadService.kt (ForegroundService dataSync + WakeLock/WifiLock) & ApkInstaller.kt (auto-install satu kali anti-freeze melalui FileProvider).
 - Pengoptimuman R8 (FASA 3 - AKTIF):
-  * isMinifyEnabled = true dan isShrinkResources = true (termasuk peraturan keep untuk AppLocalesMetadataHolderService).
+  * isMinifyEnabled = true dan isShrinkResources = true.
 
 ------------------------------------------------------------
 2. REKOD KERJA (SUDAH / SEDANG / PERANCANGAN)
@@ -65,33 +67,24 @@ Package Name  : com.muzrc.safechat
 - KEMASKINI DWI-BAHASA AI (SafeChat_Dwibahasa.zip): KidPromptConfig.kt mod dwi-bahasa automatik (BM & BI).
 - KEMASKINI PANEL IBU BAPA (SafeChat_Panel_Kemaskini.zip): Buang Kad Log Sejarah Perbualan & tambah kotak input terus info sensitif.
 - KEMASKINI SIDEBAR KARAKTER AI (SafeChat_Sidebar.zip): Sidebar responsif (default buka di tablet) dengan 4 karakter AI.
-- KEMASKINI TETAPAN DWIBAHASA APP (DIJANA DALAM SafeChat_Tetapan_Dwibahasa.zip): Menambah tetapan tukar bahasa aplikasi (Bahasa Melayu / English) dalam Panel Ibu Bapa menggunakan AppCompatDelegate.setApplicationLocales + autoStoreLocales, sumber strings lengkap values-ms & values-en, serta penyetempatan nama/fokus karakter sidebar dan mesej In-App Updater.
+- KEMASKINI TETAPAN DWIBAHASA APP (SafeChat_Tetapan_Dwibahasa.zip): Tetapan tukar bahasa aplikasi (BM & English) dalam Panel Ibu Bapa & terjemahan penuh 90 teks UI.
+- KEMASKINI PINTU IBU BAPA (DIJANA DALAM SafeChat_Pintu_IbuBapa.zip): Memindahkan pintu rahsia Panel Ibu Bapa dari ketukan 5x tajuk SafeChat ke tekan lama (long press) pada butang "Sembang Baru" / "New Chat" dalam MainActivity.kt, serta mengemaskini SENARAI_SEMAK_FASA4.txt dan handoff.txt.
 
 [SEDANG DILAKSANAKAN]
-- Ekstrak SafeChat_Tetapan_Dwibahasa.zip di Termux dan push ke GitHub MuzRC/SafeChat, kemudian uji tukar bahasa BM <-> English di Realme 9i & tablet ZMX XT30J.
+- Ekstrak SafeChat_Pintu_IbuBapa.zip di Termux dan push ke GitHub MuzRC/SafeChat, kemudian teruskan ujian lapangan di Realme 9i & tablet ZMX XT30J.
 
 [DALAM PERANCANGAN]
 - Pemantauan kestabilan penggunaan harian oleh anak & kemaskini senarai hitam .json mengikut keperluan.
 
 ------------------------------------------------------------
-3. REKOD PERUBAHAN STRUKTUR FAIL (TETAPAN DWIBAHASA APP)
+3. REKOD PERUBAHAN STRUKTUR FAIL (PINTU IBU BAPA)
 ------------------------------------------------------------
 [DITAMBAH]
-- app/src/main/res/values-ms/strings.xml
-- app/src/main/res/values-en/strings.xml
+- Tiada
 
 [DIUBAH]
-- app/proguard-rules.pro
-- app/src/main/AndroidManifest.xml
-- app/src/main/java/com/muzrc/safechat/data/ChatPrefs.kt
-- app/src/main/java/com/muzrc/safechat/safety/KidPromptConfig.kt
-- app/src/main/java/com/muzrc/safechat/data/GeminiApiClient.kt
 - app/src/main/java/com/muzrc/safechat/MainActivity.kt
-- app/src/main/res/layout/activity_parent.xml
-- app/src/main/java/com/muzrc/safechat/ParentActivity.kt
-- app/src/main/java/com/muzrc/safechat/updater/UpdateManager.kt
-- app/src/main/java/com/muzrc/safechat/updater/ApkDownloadService.kt
-- app/src/main/res/values/strings.xml
+- SENARAI_SEMAK_FASA4.txt
 - handoff.txt
 
 [DIPADAM]
